@@ -9,6 +9,15 @@ import {
   IFaceModel,
   IPalmVeinModel,
   IAddFingerprintProgressModel,
+  ITTLockAddFingerprintModel,
+  ITTLockAddICCardModel,
+  ITTLockScanWifiModel,
+  TTDoorMagneticScanModel,
+  TTElectricMeterScanModel,
+  TTKeyboardScanModel,
+  TTKeyScanModel,
+  TTGatewayScanModel as SdkTTGatewayScanModel,
+  TTWaterMeterScanModel,
   TTAddState as SdkTTAddState,
   TTKeypadStatus as SdkTTKeypadStatus,
   TTGatewayDFUType,
@@ -99,15 +108,6 @@ import {
   lockSwitchStateRevert,
   palmVeinErrorRevert,
 } from './EnumConverter';
-import {
-  ITTLockAddFingerprintModel,
-  ITTLockAddICCardModel, ITTLockScanWifiModel } from '@sciener/ttlock/src/main/ets/TTLock/d/g/g';
-import {
-  TTDoorMagneticScanModel,
-  TTElectricMeterScanModel,
-  TTKeyboardScanModel, TTKeyScanModel,
-  TTGatewayScanModel as SdkTTGatewayScanModel,
-  TTWaterMeterScanModel } from '@sciener/ttlock/src/main/ets/TTLock/d/e/f';
 
 const NO_LOCK_DATA = `${TTLockError.INVALID_PARAMETER}`;
 const NO_GATEWAY_MAC = `${TTGatewayError.INVALID_PARAMETER}`;

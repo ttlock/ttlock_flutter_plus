@@ -1,12 +1,10 @@
 import {
   TTLock,
   SNError,
-} from '@sciener/ttlock';
-import {
   IGatewayModel,
   IGatewayConfigIpParameters,
   InitGatewayParameters,
-} from '@sciener/ttlock/src/main/ets/TTLock/d/g/g';
+} from '@sciener/ttlock';
 
 import {
   GatewayDeviceInfo,

@@ -20,16 +20,14 @@ import {
   TTError as SdkTTError,
   TTKeypadStatus as SdkTTKeypadStatus,
   TTGatewayStatus,
-} from '@sciener/ttlock';
-import {
   TTMeterError,
   TTPassageModeType as SdkTTPassageModeType,
   TTUnlockDirection,
   TTGatewayType as SdkTTGatewayType,
   TTPalmVeinErrorCode as SdkTTPalmVeinErrorCode,
-  BLEState
-} from '@sciener/ttlock/src/main/ets/TTLock/d/j/j';
-import { TTWifiDoorMagneticStatus, } from '@sciener/ttlock/src/main/ets/TTLock/d/j/l';
+  BLEState,
+  TTWifiDoorMagneticStatus,
+} from '@sciener/ttlock';
 import {
   TTBluetoothState,
   TTControlAction,

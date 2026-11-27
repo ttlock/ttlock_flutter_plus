@@ -19,6 +19,7 @@ import { AccessoryHostApiImpl } from './AccessoryHostApiImpl';
 import { UpgradeHostApiImpl } from './UpgradeHostApiImpl';
 import { EventStreamHandlers } from './EventStreamHandlers';
 import { EventContextStore } from './TtlockPremiseSupport';
+import { TTLock } from '@sciener/ttlock';
 
 /**
  * Ttlock Flutter 插件的 OpenHarmony 入口。
@@ -38,6 +39,9 @@ export default class TtlockFlutterOhosPlugin implements FlutterPlugin, MethodCal
   }
 
   onAttachedToEngine(binding: FlutterPluginBinding): void {
+    // 注入 Context，供 Preferences / 权限申请 / 固件下载使用
+    TTLock.init(binding.getApplicationContext());
+
     const messenger = binding.getBinaryMessenger();
 
     TTLockHostApi.setup(messenger, new LockHostApiImpl());

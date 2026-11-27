@@ -14,11 +14,9 @@ import {
   TTElectricMeterFeature as SdkTTElectricMeterFeature,
   TTWaterMeterFeature as SdkTTWaterMeterFeature,
   SNError,
-} from '@sciener/ttlock';
-import {
   AddElectricMeterModel,
   IMultifunctionalKeyModel,
-} from '@sciener/ttlock/src/main/ets/TTLock/d/g/g';
+} from '@sciener/ttlock';
 
 import {
   ElectricMeterDeviceInfo,
