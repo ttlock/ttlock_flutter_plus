@@ -11,12 +11,12 @@ PODS:
   - shared_preferences_foundation (0.0.1):
     - Flutter
     - FlutterMacOS
-  - TTLock (3.6.16)
+  - TTLock (3.7.0)
   - ttlock_flutter_ios (0.0.1):
     - Flutter
-    - TTLock (= 3.6.16)
-    - TTLockDFU (= 3.6.14)
-  - TTLockDFU (3.6.14):
+    - TTLock (= 3.7.0)
+    - TTLockDFU (= 3.7.0)
+  - TTLockDFU (3.7.0):
     - iOSDFULibrary (~> 4.14.0)
     - TTLock
   - ZIPFoundation (0.9.16)
@@ -57,9 +57,9 @@ SPEC CHECKSUMS:
   iOSDFULibrary: 69d3eebb0a992b37ccfe6baa4113b30632659fa3
   permission_handler_apple: ee2fe0fd04551b304eb002714ff067c371c822ed
   shared_preferences_foundation: 5086985c1d43c5ba4d5e69a4e8083a389e2909e6
-  TTLock: 62939ac96e7f8ffedf9c7cdcb501349d4e88bfb7
-  ttlock_flutter_ios: 3effe3c410d62a479200da9e9a55b3703a22a1cb
-  TTLockDFU: 975fce048ec9c5b479d03ad8cdc7aca14e1f1d8a
+  TTLock: 9a6f4d50fe3c99100ccfd85822399b3b50482ab0
+  ttlock_flutter_ios: db52f038173e56408087421aeba05880a22bf59e
+  TTLockDFU: 345e9d5043670d749c2785c1ea7e171c92a2cabf
   ZIPFoundation: d170fa8e270b2a32bef9dcdcabff5b8f1a5deced
 
 PODFILE CHECKSUM: a87454e0ab5d2834890cfae17cb63e370423d665
