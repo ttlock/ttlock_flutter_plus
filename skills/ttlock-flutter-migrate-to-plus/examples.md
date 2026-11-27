@@ -235,11 +235,11 @@ dependencies:
 dependency_overrides:
   ttlock_flutter_android:
     git:
-      url: https://github.com/2000Heart/ttlock_flutter_android.git
+      url: https://github.com/ttlock/ttlock_flutter_android.git
       ref: premise
   ttlock_flutter_ios:
     git:
-      url: https://github.com/2000Heart/ttlock_flutter_ios.git
+      url: https://github.com/ttlock/ttlock_flutter_ios.git
       ref: premise
 ```
 

@@ -17,10 +17,10 @@ dependencies:
       path: ttlock_flutter_platform_interface
   ttlock_flutter_android:
     git: 
-      url: https://github.com/2000Heart/ttlock_flutter_android.git
+      url: https://github.com/ttlock/ttlock_flutter_android.git
   ttlock_flutter_ios:
     git: 
-      url: https://github.com/2000Heart/ttlock_flutter_ios.git
+      url: https://github.com/ttlock/ttlock_flutter_ios.git
   ttlock_flutter_ohos:
     git: 
       url: https://github.com/ttlock/ttlock_flutter_plus.git
