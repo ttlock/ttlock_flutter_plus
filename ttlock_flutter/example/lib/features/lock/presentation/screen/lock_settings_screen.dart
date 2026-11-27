@@ -66,16 +66,23 @@ class LockSettingsScreen extends HookConsumerWidget {
             final settingsNotifier = ref.read(provider.notifier);
 
             /// 统一提示：Notifier 已发起请求并写回 state，这里只把结果转成 SnackBar。
+            /// [successMessage] 非空时成功也弹提示（如「从锁同步设置」）；开关类操作传 null。
             Future<void> run(
-              Future<Either<AppException, dynamic>> Function() action,
-            ) async {
+              Future<Either<AppException, dynamic>> Function() action, {
+              String? successMessage,
+            }) async {
               final r = await action();
               if (!context.mounted) return;
               r.fold(
                 (err) => ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text(getUserFriendlyMessage(err, l10n))),
                 ),
-                (_) {},
+                (_) {
+                  if (successMessage == null) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(successMessage)),
+                  );
+                },
               );
             }
 
@@ -90,9 +97,10 @@ class LockSettingsScreen extends HookConsumerWidget {
               if (requireLockData && !canBle) return const SizedBox.shrink();
               // 仅远程项且无 lockData：无法 probe 能力位，仍展示（写权限由子页 hasGateway 控制）。
               if (!requireLockData && !canBle) return child();
-              return supported.contains(function) && showWhenSupport
-                  ? child()
-                  : const SizedBox.shrink();
+              final isSupported = supported.contains(function);
+              // showWhenSupport=false：能力位置位时隐藏（如 hideWifiCatOneSleepModeSetting）。
+              final shouldShow = showWhenSupport ? isSupported : !isSupported;
+              return shouldShow ? child() : const SizedBox.shrink();
             }
 
             Widget anyCapability({
@@ -550,7 +558,10 @@ class LockSettingsScreen extends HookConsumerWidget {
                   title: Text(l10n.syncSettingsFromLock),
                   onTap: !canBle
                       ? null
-                      : () => run(settingsNotifier.syncFromLock),
+                      : () => run(
+                          settingsNotifier.syncFromLock,
+                          successMessage: l10n.syncSettingsFromLockSuccess,
+                        ),
                 ),
                 ListTile(
                   key: const Key('settings_lock_time'),

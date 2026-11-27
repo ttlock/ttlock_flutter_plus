@@ -1733,4 +1733,70 @@ void main() {
       ),
     );
   });
+
+  group('syncSettingsFromLock 连续 BLE 失败', () {
+    void stubSupports(Set<TTLockFunction> enabled) {
+      when(
+        () => ttlock.supportFunction(any(), any(), timeout: any(named: 'timeout')),
+      ).thenAnswer((inv) async {
+        final fn = inv.positionalArguments[0] as TTLockFunction;
+        return enabled.contains(fn);
+      });
+    }
+
+    test('连续 3 次 getLockConfig 失败 → Left(-21)，中止后续', () async {
+      stubSupports({
+        TTLockFunction.privacyLock,
+        TTLockFunction.tamperAlert,
+        TTLockFunction.resetButton,
+        TTLockFunction.audioSwitch,
+      });
+      when(
+        () => ttlock.getLockConfig(any(), any(), timeout: any(named: 'timeout')),
+      ).thenThrow(TTLockException(TTLockError.fail, 'disconnected'));
+
+      final domain = container.read(lockDomainProvider.notifier);
+      final r = await domain.syncSettingsFromLock(lock()).run();
+
+      expect(r.isLeft(), isTrue);
+      expect((r.getLeft().toNullable()! as AppBusinessException).code, -21);
+      verify(
+        () => ttlock.getLockConfig(any(), any(), timeout: any(named: 'timeout')),
+      ).called(3);
+      verifyNever(() => repo.updateSetting(any(), any()));
+      verifyNever(
+        () => ttlock.getSoundVolume(any(), timeout: any(named: 'timeout')),
+      );
+    });
+
+    test('失败 2 次后成功一次 → 计数清零，整体 Right', () async {
+      stubSupports({
+        TTLockFunction.privacyLock,
+        TTLockFunction.tamperAlert,
+        TTLockFunction.resetButton,
+      });
+      var calls = 0;
+      when(
+        () => ttlock.getLockConfig(any(), any(), timeout: any(named: 'timeout')),
+      ).thenAnswer((_) async {
+        calls++;
+        if (calls <= 2) {
+          throw TTLockException(TTLockError.fail, 'disconnected');
+        }
+        return true;
+      });
+      when(
+        () => repo.updateSetting(any(), any()),
+      ).thenAnswer((_) => TaskEither.right(unit));
+
+      final domain = container.read(lockDomainProvider.notifier);
+      final r = await domain.syncSettingsFromLock(lock()).run();
+
+      expect(r.isRight(), isTrue);
+      verify(
+        () => ttlock.getLockConfig(any(), any(), timeout: any(named: 'timeout')),
+      ).called(3);
+      verify(() => repo.updateSetting(any(), any())).called(1);
+    });
+  });
 }

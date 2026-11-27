@@ -97,7 +97,7 @@ final class StandaloneDoorSensorRepositoryProvider
 }
 
 String _$standaloneDoorSensorRepositoryHash() =>
-    r'a19b349936550b2dbce73d571f38331519104787';
+    r'965a01967d3e8300a6bdc39e5cf2d6d5cf243ebc';
 
 abstract class _$StandaloneDoorSensorRepository extends $Notifier<void> {
   void build();

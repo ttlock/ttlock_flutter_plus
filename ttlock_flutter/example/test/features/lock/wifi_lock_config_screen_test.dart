@@ -75,6 +75,10 @@ const _lock = LockEntity(
 
 final _l10n = lookupAppLocalizations(const Locale('zh'));
 
+/// 默认 stub 全 true 会置位 hide* → 省电被藏；测省电 UI 时需显式关掉该位。
+bool _showPowerSaving(TTLockFunction f) =>
+    f != TTLockFunction.hideWifiCatOneSleepModeSetting;
+
 void main() {
   setUpAll(registerTtLockFallbacks);
   tearDown(resetTtLockTestHooks);
@@ -233,6 +237,7 @@ void main() {
     await pumpScreen(
       tester,
       wifiInfo: const WifiLockEntity(networkName: 'Office', powerSavingMode: 1),
+      supports: _showPowerSaving,
     );
 
     final tile = tester.widget<SwitchListTile>(
@@ -241,10 +246,21 @@ void main() {
     expect(tile.value, isTrue);
   });
 
+  testWidgets('hideWifiCatOneSleepModeSetting 置位 → 隐藏省电开关', (tester) async {
+    await pumpScreen(
+      tester,
+      wifiInfo: const WifiLockEntity(networkName: 'Office', powerSavingMode: 1),
+      supports: (_) => true,
+    );
+
+    expect(find.byKey(const Key('wifi_config_power_saving')), findsNothing);
+  });
+
   testWidgets('未改动省电开关直接提交 → powerSavingModeOn 传 null', (tester) async {
     final domain = await pumpScreen(
       tester,
       wifiInfo: const WifiLockEntity(networkName: 'Office', powerSavingMode: 1),
+      supports: _showPowerSaving,
     );
     // 提交失败 → 停在页面，避开成功分支的导航（本用例只关心下发参数）
     domain.configureShouldFail = true;
@@ -262,6 +278,7 @@ void main() {
     final domain = await pumpScreen(
       tester,
       wifiInfo: const WifiLockEntity(networkName: 'Office', powerSavingMode: 1),
+      supports: _showPowerSaving,
     );
     domain.configureShouldFail = true;
 
@@ -276,6 +293,23 @@ void main() {
 
     expect(domain.configureCalls, 1);
     expect(domain.capturedPowerSavingModeOn, isFalse);
+  });
+
+  testWidgets('省电能力隐藏时提交 → 不下发 powerSavingModeOn', (tester) async {
+    final domain = await pumpScreen(
+      tester,
+      wifiInfo: const WifiLockEntity(networkName: 'Office', powerSavingMode: 1),
+      supports: (_) => true,
+    );
+    domain.configureShouldFail = true;
+
+    await selectExistingNetwork(tester);
+    await tester.tap(find.byKey(const Key('wifi_config_submit')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(domain.configureCalls, 1);
+    expect(domain.capturedPowerSavingModeOn, isNull);
   });
 
   testWidgets('WiFi 选择 sheet：空态展示、刷新后列出扫描到的网络', (tester) async {

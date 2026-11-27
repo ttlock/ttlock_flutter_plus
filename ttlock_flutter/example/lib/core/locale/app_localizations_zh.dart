@@ -626,6 +626,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get syncSettingsFromLock => '从锁同步设置';
 
   @override
+  String get syncSettingsFromLockSuccess => '设置已同步';
+
+  @override
   String get refreshBattery => '刷新电量';
 
   @override

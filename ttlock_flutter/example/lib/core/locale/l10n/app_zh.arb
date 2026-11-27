@@ -212,6 +212,7 @@
   "hardwareRevision": "硬件版本",
   "firmwareRevision": "固件版本",
   "syncSettingsFromLock": "从锁同步设置",
+  "syncSettingsFromLockSuccess": "设置已同步",
   "refreshBattery": "刷新电量",
   "syncDate": "同步时间",
   "checkUpgrade": "检查固件",

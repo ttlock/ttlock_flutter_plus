@@ -190,7 +190,41 @@ void main() {
     expect(state.supportsStaticIp, isFalse);
   });
 
-  test('lockData 为空 → supportsStaticIp 为 false', () async {
+  test(
+    'hideWifiCatOneSleepModeSetting=false → supportsPowerSaving 为 true',
+    () async {
+      installApi(
+        supports: (f) => f != TTLockFunction.hideWifiCatOneSleepModeSetting,
+      );
+      final domain = _FakeLockDomain();
+      final container = ProviderContainer(
+        overrides: [lockDomainProvider.overrideWith(() => domain)],
+      );
+      disposeContainer(container);
+
+      final (_, state) = await readReady(container, _lock);
+
+      expect(state.supportsPowerSaving, isTrue);
+    },
+  );
+
+  test(
+    'hideWifiCatOneSleepModeSetting=true → supportsPowerSaving 为 false',
+    () async {
+      installApi(supports: (_) => true);
+      final domain = _FakeLockDomain();
+      final container = ProviderContainer(
+        overrides: [lockDomainProvider.overrideWith(() => domain)],
+      );
+      disposeContainer(container);
+
+      final (_, state) = await readReady(container, _lock);
+
+      expect(state.supportsPowerSaving, isFalse);
+    },
+  );
+
+  test('lockData 为空 → supportsStaticIp / supportsPowerSaving 为 false', () async {
     final domain = _FakeLockDomain();
     final container = ProviderContainer(
       overrides: [lockDomainProvider.overrideWith(() => domain)],
@@ -201,6 +235,7 @@ void main() {
     final (_, state) = await readReady(container, emptyLock);
 
     expect(state.supportsStaticIp, isFalse);
+    expect(state.supportsPowerSaving, isFalse);
   });
 
   test('getWifiInfo 失败 → loadError 落库，configuredSsid 保持空串', () async {

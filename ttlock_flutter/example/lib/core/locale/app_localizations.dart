@@ -1328,6 +1328,12 @@ abstract class AppLocalizations {
   /// **'从锁同步设置'**
   String get syncSettingsFromLock;
 
+  /// No description provided for @syncSettingsFromLockSuccess.
+  ///
+  /// In zh, this message translates to:
+  /// **'设置已同步'**
+  String get syncSettingsFromLockSuccess;
+
   /// No description provided for @refreshBattery.
   ///
   /// In zh, this message translates to:

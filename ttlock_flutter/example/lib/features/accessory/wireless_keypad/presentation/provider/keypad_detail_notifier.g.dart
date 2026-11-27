@@ -60,7 +60,7 @@ final class KeypadDetailNotifierProvider
 }
 
 String _$keypadDetailNotifierHash() =>
-    r'fef62fc14fce5682e41c43b855e3a12e7252f309';
+    r'4315e171a7b43e35b3e9bd803cc3c334b7cf5b6f';
 
 /// 键盘详情页状态（family 参数复用既有的 [WirelessKeypadDetailArgs]）。
 ///

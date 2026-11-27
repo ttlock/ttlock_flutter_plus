@@ -34,7 +34,7 @@ final class GatewayAddNotifierProvider
 }
 
 String _$gatewayAddNotifierHash() =>
-    r'2c298bd3e16d049fe9d161c281f0414bd7960034';
+    r'e8cb61026b6f04d6f35a03e244579e68200ac9a7';
 
 abstract class _$GatewayAddNotifier extends $AsyncNotifier<GatewayAddState> {
   FutureOr<GatewayAddState> build();

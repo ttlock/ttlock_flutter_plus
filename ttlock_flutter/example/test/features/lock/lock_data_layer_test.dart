@@ -274,6 +274,7 @@ void main() {
     expect(boolFromDynamic('0'), isFalse);
     expect(boolFromDynamic('true'), isTrue);
     expect(nullableDateTimeMsFromJson(null), isNull);
+    expect(nullableDateTimeMsFromJson(0), isNull);
     expect(
       nullableDateTimeMsFromJson(1000),
       DateTime.fromMillisecondsSinceEpoch(1000),

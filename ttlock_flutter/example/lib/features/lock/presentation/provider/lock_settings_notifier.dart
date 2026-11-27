@@ -176,8 +176,12 @@ class LockSettingsNotifier extends _$LockSettingsNotifier {
           minTime: kDefaultAutoLockMinTime,
           maxTime: kDefaultAutoLockMaxTime,
         );
-      } else if (canBle) {
-        autoLockingTime = await _readAutoLockingTime(ld);
+      }
+      if (canBle) {
+        final autoLockingTimeR = await _readAutoLockingTime(ld);
+        if (autoLockingTimeR != null) {
+          autoLockingTime = autoLockingTimeR;
+        }
       }
     }
 
@@ -284,13 +288,17 @@ class LockSettingsNotifier extends _$LockSettingsNotifier {
   }
 
   /// 从锁同步设置到云端并刷新本页（他端改过设置时的兜底）。
+  ///
+  /// Loading 必须包住「同步 + [_load] 刷新」整段：成功 SnackBar 在二者都结束后才弹；
+  /// 若只包 [syncSettingsFromLock]，loading 会先消失，随后 [_load]（detail / 能力探测 /
+  /// BLE 回读）仍要跑一段时间，表现为「已提示成功但遮罩还在 / 错位」。
   Future<Either<AppException, Unit>> syncFromLock() async {
-    final result = await _domain
-        .syncSettingsFromLock(_lock)
-        .runWithLoading(status: ref.read(l10nProvider).loading);
-    if (result.isLeft()) return result.map((_) => unit);
-    state = AsyncValue.data(await _load(_lock));
-    return const Right(unit);
+    return withGlobalLoading(() async {
+      final result = await _domain.syncSettingsFromLock(_lock).run();
+      if (result.isLeft()) return result.map((_) => unit);
+      state = AsyncValue.data(await _load(_lock));
+      return const Right(unit);
+    }, status: ref.read(l10nProvider).loading);
   }
 
   // ---- 写操作：domain 请求统一在此发起，成功后写回 state ----

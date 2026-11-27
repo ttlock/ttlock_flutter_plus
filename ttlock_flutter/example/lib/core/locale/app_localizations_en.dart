@@ -652,6 +652,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncSettingsFromLock => 'Sync settings from lock';
 
   @override
+  String get syncSettingsFromLockSuccess => 'Settings synced';
+
+  @override
   String get refreshBattery => 'Refresh battery';
 
   @override

@@ -35,9 +35,7 @@ _WaterMeterDto _$WaterMeterDtoFromJson(
   modelNum: json['modelNum'] as String? ?? '',
   hardwareRevision: json['hardwareRevision'] as String? ?? '',
   firmwareRevision: json['firmwareRevision'] as String? ?? '',
-  syncM3Date: json['syncM3Date'] == null
-      ? ''
-      : stringFromDynamic(json['syncM3Date']),
+  syncM3Date: nullableDateTimeMsFromJson(json['syncM3Date']),
   maxPower: json['maxPower'] == null ? '' : stringFromDynamic(json['maxPower']),
   groupName: json['groupName'] as String? ?? '',
   groupId: json['groupId'] == null ? 0 : intFromDynamic(json['groupId']),
@@ -61,7 +59,7 @@ Map<String, dynamic> _$WaterMeterDtoToJson(_WaterMeterDto instance) =>
       'modelNum': instance.modelNum,
       'hardwareRevision': instance.hardwareRevision,
       'firmwareRevision': instance.firmwareRevision,
-      'syncM3Date': instance.syncM3Date,
+      'syncM3Date': nullableDateTimeMsToJson(instance.syncM3Date),
       'maxPower': instance.maxPower,
       'groupName': instance.groupName,
       'groupId': instance.groupId,

@@ -1,5 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:ttlock_flutter_demo/core/data/app_exception.dart';
+import 'package:ttlock_flutter_demo/core/loading/global_loading.dart';
+import 'package:ttlock_flutter_demo/core/locale/locale_provider.dart';
 import 'package:ttlock_flutter_demo/features/accessory/wireless_keypad/domain/entity/wireless_keypad.dart';
 import 'package:ttlock_flutter_demo/features/accessory/wireless_keypad/domain/entity/wireless_keypad_upgrade.dart';
 import 'package:ttlock_flutter_demo/features/accessory/wireless_keypad/domain/provider/wireless_keypad_domain.dart';
@@ -82,23 +84,25 @@ class KeypadDetailNotifier extends _$KeypadDetailNotifier {
     }
     state = AsyncValue.data(cur.copyWith(unbinding: true, actionError: null));
 
-    if (keypad.isMultifunctionalKeypad) {
-      final ble = await _domain
-          .clearKeypadSlot(
-            keypadMac: keypad.wirelessKeypadMac,
-            slotNumber: keypad.slotNumber,
-          )
-          .run();
-      final bleError = ble.fold((err) => err, (_) => null);
-      if (bleError != null) {
-        state = AsyncValue.data(
-          cur.copyWith(unbinding: false, actionError: bleError),
-        );
-        return false;
+    // 多功能键盘 BLE+云端两步共用同一遮罩，避免步骤切换时闪一下。
+    return withGlobalLoading(() async {
+      if (keypad.isMultifunctionalKeypad) {
+        final ble = await _domain
+            .clearKeypadSlot(
+              keypadMac: keypad.wirelessKeypadMac,
+              slotNumber: keypad.slotNumber,
+            )
+            .run();
+        final bleError = ble.fold((err) => err, (_) => null);
+        if (bleError != null) {
+          state = AsyncValue.data(
+            cur.copyWith(unbinding: false, actionError: bleError),
+          );
+          return false;
+        }
       }
-    }
-
-    return _pushUnbindToCloud(cur);
+      return _pushUnbindToCloud(cur);
+    }, status: ref.read(l10nProvider).loading);
   }
 
   /// 只重发云端解绑（键盘槽位已清空，**不重复下发 BLE**）。
@@ -106,7 +110,10 @@ class KeypadDetailNotifier extends _$KeypadDetailNotifier {
     final cur = state.value;
     if (cur == null || !cur.pendingCloudSync || cur.unbinding) return false;
     state = AsyncValue.data(cur.copyWith(unbinding: true, actionError: null));
-    return _pushUnbindToCloud(cur);
+    return withGlobalLoading(
+      () => _pushUnbindToCloud(cur),
+      status: ref.read(l10nProvider).loading,
+    );
   }
 
   Future<bool> _pushUnbindToCloud(KeypadDetailState cur) async {
@@ -164,7 +171,7 @@ class KeypadDetailNotifier extends _$KeypadDetailNotifier {
           trimmed,
           slotNumber: keypad.isMultifunctionalKeypad ? keypad.slotNumber : null,
         )
-        .run();
+        .runWithLoading(status: ref.read(l10nProvider).loading);
     return r.fold(
       (err) {
         state = AsyncValue.data(
@@ -210,7 +217,7 @@ class KeypadDetailNotifier extends _$KeypadDetailNotifier {
           wirelessKeypadId: keypad.wirelessKeypadId,
           slotNumber: keypad.slotNumber,
         )
-        .run();
+        .runWithLoading(status: ref.read(l10nProvider).loading);
     return r.fold(
       (err) {
         state = AsyncValue.data(

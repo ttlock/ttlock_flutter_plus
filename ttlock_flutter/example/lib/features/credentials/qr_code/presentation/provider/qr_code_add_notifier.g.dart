@@ -58,7 +58,7 @@ final class QrCodeAddNotifierProvider
   }
 }
 
-String _$qrCodeAddNotifierHash() => r'e585844a59869a96d90db53338b16bbb0ff5d80d';
+String _$qrCodeAddNotifierHash() => r'ca356bcfdfc8ea1fe6a945e5918c5695ae1e3837';
 
 final class QrCodeAddNotifierFamily extends $Family
     with

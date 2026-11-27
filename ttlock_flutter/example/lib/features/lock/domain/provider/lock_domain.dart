@@ -199,7 +199,10 @@ class LockDomain extends _$LockDomain {
         );
       }, ExceptionUtils.extractAppException);
 
-  /// 从锁读取需初始态的设置项并上报云端（best-effort，单项失败不中断）。
+  /// 从锁读取需初始态的设置项并上报云端。
+  ///
+  /// 单项 BLE 失败不中断（best-effort）；**连续 3 次 BLE 读失败**视为连不上锁，
+  /// 抛 `-21 ble_unreachable` 并中止后续项。云端上报失败不计入连续失败。
   ///
   /// 覆盖：反锁/防撬/重置键/声音/音量/开门方向/自动闭锁/WiFi 省电/常开。
   /// 不含 remoteUnlock、doubleAuth（云端无对应读字段）。
@@ -207,6 +210,9 @@ class LockDomain extends _$LockDomain {
       TaskEither.tryCatch(() async {
         final ld = lock.lockData;
         if (ld.isEmpty) return unit;
+
+        var consecutiveBleFails = 0;
+        const maxConsecutiveBleFails = 3;
 
         Future<bool> supports(TTLockFunction fn) async {
           try {
@@ -216,27 +222,50 @@ class LockDomain extends _$LockDomain {
           }
         }
 
+        /// BLE 读成功清零连续失败；失败累加，达阈值抛连不上锁。
+        Future<T?> bleRead<T>(Future<T> Function() read) async {
+          try {
+            final v = await runBle(read);
+            consecutiveBleFails = 0;
+            return v;
+          } on Object {
+            consecutiveBleFails++;
+            if (consecutiveBleFails >= maxConsecutiveBleFails) {
+              throw const AppException.business(
+                code: -21,
+                message: 'lock_unreachable',
+              );
+            }
+            return null;
+          }
+        }
+
+        Future<void> uploadCloud(TaskEither<AppException, Unit> task) async {
+          try {
+            await _runOrThrow(task);
+          } on Object {
+            // 云端 best-effort，不计入连不上锁
+          }
+        }
+
         Future<void> uploadBool({
           required int type,
           required TTLockConfig config,
         }) async {
-          try {
-            final on = await runBle(
-              () => TTLock.lock.getLockConfig(config, ld),
-            );
-            await _runOrThrow(
-              _repo.updateSetting(
-                lock.lockId,
-                LockSettingUpdate(
-                  type: type,
-                  value: on ? 1 : 2,
-                  channel: ChannelType.bleSynced,
-                ),
+          final on = await bleRead(
+            () => TTLock.lock.getLockConfig(config, ld),
+          );
+          if (on == null) return;
+          await uploadCloud(
+            _repo.updateSetting(
+              lock.lockId,
+              LockSettingUpdate(
+                type: type,
+                value: on ? 1 : 2,
+                channel: ChannelType.bleSynced,
               ),
-            );
-          } on Object {
-            // best-effort
-          }
+            ),
+          );
         }
 
         if (await supports(TTLockFunction.privacyLock)) {
@@ -250,11 +279,11 @@ class LockDomain extends _$LockDomain {
         }
 
         if (await supports(TTLockFunction.audioSwitch)) {
-          try {
-            if (await supports(TTLockFunction.soundVolumeAndLanguageSetting)) {
-              final vol = await runBle(() => TTLock.lock.getSoundVolume(ld));
+          if (await supports(TTLockFunction.soundVolumeAndLanguageSetting)) {
+            final vol = await bleRead(() => TTLock.lock.getSoundVolume(ld));
+            if (vol != null) {
               final on = vol != TTSoundVolumeType.off;
-              await _runOrThrow(
+              await uploadCloud(
                 _repo.updateSetting(
                   lock.lockId,
                   LockSettingUpdate(
@@ -273,7 +302,7 @@ class LockDomain extends _$LockDomain {
                   TTSoundVolumeType.fifthLevel || TTSoundVolumeType.on => 5,
                   TTSoundVolumeType.off => 3,
                 };
-                await _runOrThrow(
+                await uploadCloud(
                   _repo.updateSetting(
                     lock.lockId,
                     LockSettingUpdate(
@@ -284,18 +313,16 @@ class LockDomain extends _$LockDomain {
                   ),
                 );
               }
-            } else {
-              await uploadBool(type: 6, config: TTLockConfig.audio);
             }
-          } on Object {
-            // best-effort
+          } else {
+            await uploadBool(type: 6, config: TTLockConfig.audio);
           }
         }
 
         if (await supports(TTLockFunction.unlockDirection)) {
-          try {
-            final dir = await runBle(() => TTLock.lock.getLockDirection(ld));
-            await _runOrThrow(
+          final dir = await bleRead(() => TTLock.lock.getLockDirection(ld));
+          if (dir != null) {
+            await uploadCloud(
               _repo.updateSetting(
                 lock.lockId,
                 LockSettingUpdate(
@@ -305,37 +332,33 @@ class LockDomain extends _$LockDomain {
                 ),
               ),
             );
-          } on Object {
-            // best-effort
           }
         }
 
         if (await supports(TTLockFunction.autoLock)) {
-          try {
-            final t = await runBle(
-              () => TTLock.lock.getAutoLockingPeriodicTime(ld),
-            );
-            await _runOrThrow(
+          final t = await bleRead(
+            () => TTLock.lock.getAutoLockingPeriodicTime(ld),
+          );
+          if (t != null) {
+            await uploadCloud(
               _repo.setAutoLockTime(
                 lock.lockId,
                 t.currentTime,
                 channel: ChannelType.bleSynced,
               ),
             );
-          } on Object {
-            // best-effort
           }
         }
 
         if (await supports(TTLockFunction.wifiLock)) {
-          try {
-            final on = await runBle(
-              () => TTLock.lock.getLockConfig(
-                TTLockConfig.wifiLockPowerSavingMode,
-                ld,
-              ),
-            );
-            await _runOrThrow(
+          final on = await bleRead(
+            () => TTLock.lock.getLockConfig(
+              TTLockConfig.wifiLockPowerSavingMode,
+              ld,
+            ),
+          );
+          if (on != null) {
+            await uploadCloud(
               _repo.updateSetting(
                 lock.lockId,
                 LockSettingUpdate(
@@ -345,16 +368,14 @@ class LockDomain extends _$LockDomain {
                 ),
               ),
             );
-          } on Object {
-            // best-effort
           }
         }
 
         if (await supports(TTLockFunction.passageMode)) {
-          try {
-            final modes = await runBle(() => TTLock.lock.getPassageModes(ld));
+          final modes = await bleRead(() => TTLock.lock.getPassageModes(ld));
+          if (modes != null) {
             if (modes.isEmpty) {
-              await _runOrThrow(
+              await uploadCloud(
                 _repo.configPassageMode(
                   lock.lockId,
                   passageMode: 2,
@@ -369,19 +390,15 @@ class LockDomain extends _$LockDomain {
               final allDay = m.startDate == 0 && m.endDate == 0;
               var autoUnlock = 2;
               if (await supports(TTLockFunction.passageModeAutoUnlockSetting)) {
-                try {
-                  final on = await runBle(
-                    () => TTLock.lock.getLockConfig(
-                      TTLockConfig.passageModeAutoUnlock,
-                      ld,
-                    ),
-                  );
-                  autoUnlock = on ? 1 : 2;
-                } on Object {
-                  // keep default
-                }
+                final on = await bleRead(
+                  () => TTLock.lock.getLockConfig(
+                    TTLockConfig.passageModeAutoUnlock,
+                    ld,
+                  ),
+                );
+                if (on != null) autoUnlock = on ? 1 : 2;
               }
-              await _runOrThrow(
+              await uploadCloud(
                 _repo.configPassageMode(
                   lock.lockId,
                   passageMode: 1,
@@ -394,8 +411,6 @@ class LockDomain extends _$LockDomain {
                 ),
               );
             }
-          } on Object {
-            // best-effort
           }
         }
 
@@ -893,7 +908,7 @@ class LockDomain extends _$LockDomain {
     return cloud(ChannelType.bleSynced);
   }, ExceptionUtils.extractAppException);
 
-  /// 读取系统信息 → 新 lockData 保鲜 + 电量回写 → 返回 Entity 与型号/固件等字段。
+  /// 读取系统信息 → 新 lockData 保鲜 + SDK 取电量回写 → 返回 Entity 与型号/固件等字段。
   TaskEither<AppException, LockSystemInfoResult> refreshSystemInfo(
     LockEntity lock,
   ) => TaskEither.tryCatch(() async {
@@ -909,8 +924,11 @@ class LockDomain extends _$LockDomain {
       );
       updated = updated.copyWith(lockData: info.lockData!);
     }
-    final qty = info.electricQuantity;
-    if (qty != null && qty >= 0) {
+    // getLockSystemInfo 不返回电量，单独走 SDK getLockPower
+    final qty = await runBle(
+      () => TTLock.lock.getLockPower(updated.lockData),
+    );
+    if (qty >= 0) {
       await _runOrThrow(_repo.updateElectricQuantity(lock.lockId, qty));
       updated = updated.copyWith(electricQuantity: qty);
     }

@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$WaterMeterEntity {
 
- int get waterMeterId; bool get online; int get rssi; MeterOnOff get onOff; String get name; String get number; MeterPayMode get payMode; String get totalM3; String get remainderM3; String get price; int get electricQuantity; String get mac; String get featureValue; String get maxPower; String get modelNum; String get hardwareRevision; String get firmwareRevision; String get syncM3Date; String get groupName; int get groupId;
+ int get waterMeterId; bool get online; int get rssi; MeterOnOff get onOff; String get name; String get number; MeterPayMode get payMode; String get totalM3; String get remainderM3; String get price; int get electricQuantity; String get mac; String get featureValue; String get maxPower; String get modelNum; String get hardwareRevision; String get firmwareRevision; DateTime? get syncM3Date; String get groupName; int get groupId;
 /// Create a copy of WaterMeterEntity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -45,7 +45,7 @@ abstract mixin class $WaterMeterEntityCopyWith<$Res>  {
   factory $WaterMeterEntityCopyWith(WaterMeterEntity value, $Res Function(WaterMeterEntity) _then) = _$WaterMeterEntityCopyWithImpl;
 @useResult
 $Res call({
- int waterMeterId, bool online, int rssi, MeterOnOff onOff, String name, String number, MeterPayMode payMode, String totalM3, String remainderM3, String price, int electricQuantity, String mac, String featureValue, String maxPower, String modelNum, String hardwareRevision, String firmwareRevision, String syncM3Date, String groupName, int groupId
+ int waterMeterId, bool online, int rssi, MeterOnOff onOff, String name, String number, MeterPayMode payMode, String totalM3, String remainderM3, String price, int electricQuantity, String mac, String featureValue, String maxPower, String modelNum, String hardwareRevision, String firmwareRevision, DateTime? syncM3Date, String groupName, int groupId
 });
 
 
@@ -62,7 +62,7 @@ class _$WaterMeterEntityCopyWithImpl<$Res>
 
 /// Create a copy of WaterMeterEntity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? waterMeterId = null,Object? online = null,Object? rssi = null,Object? onOff = null,Object? name = null,Object? number = null,Object? payMode = null,Object? totalM3 = null,Object? remainderM3 = null,Object? price = null,Object? electricQuantity = null,Object? mac = null,Object? featureValue = null,Object? maxPower = null,Object? modelNum = null,Object? hardwareRevision = null,Object? firmwareRevision = null,Object? syncM3Date = null,Object? groupName = null,Object? groupId = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? waterMeterId = null,Object? online = null,Object? rssi = null,Object? onOff = null,Object? name = null,Object? number = null,Object? payMode = null,Object? totalM3 = null,Object? remainderM3 = null,Object? price = null,Object? electricQuantity = null,Object? mac = null,Object? featureValue = null,Object? maxPower = null,Object? modelNum = null,Object? hardwareRevision = null,Object? firmwareRevision = null,Object? syncM3Date = freezed,Object? groupName = null,Object? groupId = null,}) {
   return _then(_self.copyWith(
 waterMeterId: null == waterMeterId ? _self.waterMeterId : waterMeterId // ignore: cast_nullable_to_non_nullable
 as int,online: null == online ? _self.online : online // ignore: cast_nullable_to_non_nullable
@@ -81,8 +81,8 @@ as String,maxPower: null == maxPower ? _self.maxPower : maxPower // ignore: cast
 as String,modelNum: null == modelNum ? _self.modelNum : modelNum // ignore: cast_nullable_to_non_nullable
 as String,hardwareRevision: null == hardwareRevision ? _self.hardwareRevision : hardwareRevision // ignore: cast_nullable_to_non_nullable
 as String,firmwareRevision: null == firmwareRevision ? _self.firmwareRevision : firmwareRevision // ignore: cast_nullable_to_non_nullable
-as String,syncM3Date: null == syncM3Date ? _self.syncM3Date : syncM3Date // ignore: cast_nullable_to_non_nullable
-as String,groupName: null == groupName ? _self.groupName : groupName // ignore: cast_nullable_to_non_nullable
+as String,syncM3Date: freezed == syncM3Date ? _self.syncM3Date : syncM3Date // ignore: cast_nullable_to_non_nullable
+as DateTime?,groupName: null == groupName ? _self.groupName : groupName // ignore: cast_nullable_to_non_nullable
 as String,groupId: null == groupId ? _self.groupId : groupId // ignore: cast_nullable_to_non_nullable
 as int,
   ));
@@ -169,7 +169,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int waterMeterId,  bool online,  int rssi,  MeterOnOff onOff,  String name,  String number,  MeterPayMode payMode,  String totalM3,  String remainderM3,  String price,  int electricQuantity,  String mac,  String featureValue,  String maxPower,  String modelNum,  String hardwareRevision,  String firmwareRevision,  String syncM3Date,  String groupName,  int groupId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int waterMeterId,  bool online,  int rssi,  MeterOnOff onOff,  String name,  String number,  MeterPayMode payMode,  String totalM3,  String remainderM3,  String price,  int electricQuantity,  String mac,  String featureValue,  String maxPower,  String modelNum,  String hardwareRevision,  String firmwareRevision,  DateTime? syncM3Date,  String groupName,  int groupId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _WaterMeterEntity() when $default != null:
 return $default(_that.waterMeterId,_that.online,_that.rssi,_that.onOff,_that.name,_that.number,_that.payMode,_that.totalM3,_that.remainderM3,_that.price,_that.electricQuantity,_that.mac,_that.featureValue,_that.maxPower,_that.modelNum,_that.hardwareRevision,_that.firmwareRevision,_that.syncM3Date,_that.groupName,_that.groupId);case _:
@@ -190,7 +190,7 @@ return $default(_that.waterMeterId,_that.online,_that.rssi,_that.onOff,_that.nam
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int waterMeterId,  bool online,  int rssi,  MeterOnOff onOff,  String name,  String number,  MeterPayMode payMode,  String totalM3,  String remainderM3,  String price,  int electricQuantity,  String mac,  String featureValue,  String maxPower,  String modelNum,  String hardwareRevision,  String firmwareRevision,  String syncM3Date,  String groupName,  int groupId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int waterMeterId,  bool online,  int rssi,  MeterOnOff onOff,  String name,  String number,  MeterPayMode payMode,  String totalM3,  String remainderM3,  String price,  int electricQuantity,  String mac,  String featureValue,  String maxPower,  String modelNum,  String hardwareRevision,  String firmwareRevision,  DateTime? syncM3Date,  String groupName,  int groupId)  $default,) {final _that = this;
 switch (_that) {
 case _WaterMeterEntity():
 return $default(_that.waterMeterId,_that.online,_that.rssi,_that.onOff,_that.name,_that.number,_that.payMode,_that.totalM3,_that.remainderM3,_that.price,_that.electricQuantity,_that.mac,_that.featureValue,_that.maxPower,_that.modelNum,_that.hardwareRevision,_that.firmwareRevision,_that.syncM3Date,_that.groupName,_that.groupId);case _:
@@ -210,7 +210,7 @@ return $default(_that.waterMeterId,_that.online,_that.rssi,_that.onOff,_that.nam
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int waterMeterId,  bool online,  int rssi,  MeterOnOff onOff,  String name,  String number,  MeterPayMode payMode,  String totalM3,  String remainderM3,  String price,  int electricQuantity,  String mac,  String featureValue,  String maxPower,  String modelNum,  String hardwareRevision,  String firmwareRevision,  String syncM3Date,  String groupName,  int groupId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int waterMeterId,  bool online,  int rssi,  MeterOnOff onOff,  String name,  String number,  MeterPayMode payMode,  String totalM3,  String remainderM3,  String price,  int electricQuantity,  String mac,  String featureValue,  String maxPower,  String modelNum,  String hardwareRevision,  String firmwareRevision,  DateTime? syncM3Date,  String groupName,  int groupId)?  $default,) {final _that = this;
 switch (_that) {
 case _WaterMeterEntity() when $default != null:
 return $default(_that.waterMeterId,_that.online,_that.rssi,_that.onOff,_that.name,_that.number,_that.payMode,_that.totalM3,_that.remainderM3,_that.price,_that.electricQuantity,_that.mac,_that.featureValue,_that.maxPower,_that.modelNum,_that.hardwareRevision,_that.firmwareRevision,_that.syncM3Date,_that.groupName,_that.groupId);case _:
@@ -225,7 +225,7 @@ return $default(_that.waterMeterId,_that.online,_that.rssi,_that.onOff,_that.nam
 
 
 class _WaterMeterEntity extends WaterMeterEntity {
-  const _WaterMeterEntity({this.waterMeterId = 0, this.online = false, this.rssi = 0, this.onOff = MeterOnOff.unknown, this.name = '', this.number = '', this.payMode = MeterPayMode.energy, this.totalM3 = '', this.remainderM3 = '', this.price = '', this.electricQuantity = 0, this.mac = '', this.featureValue = '', this.maxPower = '', this.modelNum = '', this.hardwareRevision = '', this.firmwareRevision = '', this.syncM3Date = '', this.groupName = '', this.groupId = 0}): super._();
+  const _WaterMeterEntity({this.waterMeterId = 0, this.online = false, this.rssi = 0, this.onOff = MeterOnOff.unknown, this.name = '', this.number = '', this.payMode = MeterPayMode.energy, this.totalM3 = '', this.remainderM3 = '', this.price = '', this.electricQuantity = 0, this.mac = '', this.featureValue = '', this.maxPower = '', this.modelNum = '', this.hardwareRevision = '', this.firmwareRevision = '', this.syncM3Date, this.groupName = '', this.groupId = 0}): super._();
   
 
 @override@JsonKey() final  int waterMeterId;
@@ -245,7 +245,7 @@ class _WaterMeterEntity extends WaterMeterEntity {
 @override@JsonKey() final  String modelNum;
 @override@JsonKey() final  String hardwareRevision;
 @override@JsonKey() final  String firmwareRevision;
-@override@JsonKey() final  String syncM3Date;
+@override final  DateTime? syncM3Date;
 @override@JsonKey() final  String groupName;
 @override@JsonKey() final  int groupId;
 
@@ -279,7 +279,7 @@ abstract mixin class _$WaterMeterEntityCopyWith<$Res> implements $WaterMeterEnti
   factory _$WaterMeterEntityCopyWith(_WaterMeterEntity value, $Res Function(_WaterMeterEntity) _then) = __$WaterMeterEntityCopyWithImpl;
 @override @useResult
 $Res call({
- int waterMeterId, bool online, int rssi, MeterOnOff onOff, String name, String number, MeterPayMode payMode, String totalM3, String remainderM3, String price, int electricQuantity, String mac, String featureValue, String maxPower, String modelNum, String hardwareRevision, String firmwareRevision, String syncM3Date, String groupName, int groupId
+ int waterMeterId, bool online, int rssi, MeterOnOff onOff, String name, String number, MeterPayMode payMode, String totalM3, String remainderM3, String price, int electricQuantity, String mac, String featureValue, String maxPower, String modelNum, String hardwareRevision, String firmwareRevision, DateTime? syncM3Date, String groupName, int groupId
 });
 
 
@@ -296,7 +296,7 @@ class __$WaterMeterEntityCopyWithImpl<$Res>
 
 /// Create a copy of WaterMeterEntity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? waterMeterId = null,Object? online = null,Object? rssi = null,Object? onOff = null,Object? name = null,Object? number = null,Object? payMode = null,Object? totalM3 = null,Object? remainderM3 = null,Object? price = null,Object? electricQuantity = null,Object? mac = null,Object? featureValue = null,Object? maxPower = null,Object? modelNum = null,Object? hardwareRevision = null,Object? firmwareRevision = null,Object? syncM3Date = null,Object? groupName = null,Object? groupId = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? waterMeterId = null,Object? online = null,Object? rssi = null,Object? onOff = null,Object? name = null,Object? number = null,Object? payMode = null,Object? totalM3 = null,Object? remainderM3 = null,Object? price = null,Object? electricQuantity = null,Object? mac = null,Object? featureValue = null,Object? maxPower = null,Object? modelNum = null,Object? hardwareRevision = null,Object? firmwareRevision = null,Object? syncM3Date = freezed,Object? groupName = null,Object? groupId = null,}) {
   return _then(_WaterMeterEntity(
 waterMeterId: null == waterMeterId ? _self.waterMeterId : waterMeterId // ignore: cast_nullable_to_non_nullable
 as int,online: null == online ? _self.online : online // ignore: cast_nullable_to_non_nullable
@@ -315,8 +315,8 @@ as String,maxPower: null == maxPower ? _self.maxPower : maxPower // ignore: cast
 as String,modelNum: null == modelNum ? _self.modelNum : modelNum // ignore: cast_nullable_to_non_nullable
 as String,hardwareRevision: null == hardwareRevision ? _self.hardwareRevision : hardwareRevision // ignore: cast_nullable_to_non_nullable
 as String,firmwareRevision: null == firmwareRevision ? _self.firmwareRevision : firmwareRevision // ignore: cast_nullable_to_non_nullable
-as String,syncM3Date: null == syncM3Date ? _self.syncM3Date : syncM3Date // ignore: cast_nullable_to_non_nullable
-as String,groupName: null == groupName ? _self.groupName : groupName // ignore: cast_nullable_to_non_nullable
+as String,syncM3Date: freezed == syncM3Date ? _self.syncM3Date : syncM3Date // ignore: cast_nullable_to_non_nullable
+as DateTime?,groupName: null == groupName ? _self.groupName : groupName // ignore: cast_nullable_to_non_nullable
 as String,groupId: null == groupId ? _self.groupId : groupId // ignore: cast_nullable_to_non_nullable
 as int,
   ));

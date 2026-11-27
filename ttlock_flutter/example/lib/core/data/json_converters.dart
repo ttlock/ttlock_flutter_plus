@@ -5,7 +5,8 @@ DateTime? nullableDateTimeMsFromJson(Object? ms) {
     num n => n.toInt(),
     _ => int.tryParse(ms.toString()),
   };
-  if (value == null) return null;
+  // 0 表示未抄表（与原生 DateUtil 空串语义一致），不当作 1970 展示。
+  if (value == null || value == 0) return null;
   return DateTime.fromMillisecondsSinceEpoch(value);
 }
 

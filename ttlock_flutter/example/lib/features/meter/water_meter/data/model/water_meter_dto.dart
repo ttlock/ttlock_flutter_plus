@@ -52,9 +52,12 @@ abstract class WaterMeterDto with _$WaterMeterDto {
     @JsonKey(name: 'modelNum') @Default('') String modelNum,
     @JsonKey(name: 'hardwareRevision') @Default('') String hardwareRevision,
     @JsonKey(name: 'firmwareRevision') @Default('') String firmwareRevision,
-    @JsonKey(name: 'syncM3Date', fromJson: stringFromDynamic)
-    @Default('')
-    String syncM3Date,
+    @JsonKey(
+      name: 'syncM3Date',
+      fromJson: nullableDateTimeMsFromJson,
+      toJson: nullableDateTimeMsToJson,
+    )
+    DateTime? syncM3Date,
     @JsonKey(name: 'maxPower', fromJson: stringFromDynamic)
     @Default('')
     String maxPower,

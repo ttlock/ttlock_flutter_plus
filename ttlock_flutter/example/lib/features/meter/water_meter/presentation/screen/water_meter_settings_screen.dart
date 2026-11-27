@@ -188,8 +188,11 @@ class WaterMeterSettingsScreen extends ConsumerWidget {
             (label: l10n.meterHardwareRevision, value: item.hardwareRevision),
             (label: l10n.meterFirmwareRevision, value: item.firmwareRevision),
             (label: l10n.meterFeatureValue, value: item.featureValue),
-            // 水表的 syncM3Date 是 String（电表侧是 DateTime?），直接展示。
-            (label: l10n.meterSyncDate, value: item.syncM3Date),
+            (
+              label: l10n.meterSyncDate,
+              value:
+                  item.syncM3Date?.toLocal().toString().substring(0, 19) ?? '',
+            ),
             (label: l10n.meterGroupName, value: item.groupName),
           ],
         ),

@@ -24,7 +24,7 @@ abstract class WaterMeterEntity with _$WaterMeterEntity {
     @Default('') String modelNum,
     @Default('') String hardwareRevision,
     @Default('') String firmwareRevision,
-    @Default('') String syncM3Date,
+    DateTime? syncM3Date,
     @Default('') String groupName,
     @Default(0) int groupId,
   }) = _WaterMeterEntity;

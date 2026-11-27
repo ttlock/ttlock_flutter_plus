@@ -35,16 +35,22 @@ class WifiLockConfigNotifier extends _$WifiLockConfigNotifier {
       _sub = null;
     });
 
-    final supportsStaticIp = await _probeStaticIp(lock.lockData);
+    final supportsStaticIp = await _probeFunction(
+      lock.lockData,
+      TTLockFunction.wifiLockStaticIP,
+    );
+    final supportsPowerSaving = await _probeShowPowerSaving(lock.lockData);
 
     final result = await _domain.getWifiInfo(lockId).run();
     return result.fold(
       (err) => WifiLockConfigState(
         supportsStaticIp: supportsStaticIp,
+        supportsPowerSaving: supportsPowerSaving,
         loadError: err,
       ),
       (info) => WifiLockConfigState(
         supportsStaticIp: supportsStaticIp,
+        supportsPowerSaving: supportsPowerSaving,
         configuredSsid: info.networkName,
         configuredWifiMac: info.wifiMac,
         configuredOnline: info.isOnline,
@@ -58,16 +64,29 @@ class WifiLockConfigNotifier extends _$WifiLockConfigNotifier {
     );
   }
 
-  /// 本地解析 lockData（不连 BLE）；空 lockData / 探测异常 → 不支持。
-  Future<bool> _probeStaticIp(String lockData) async {
+  /// 本地解析 lockData（不连 BLE）；空 lockData / 探测异常 → false。
+  Future<bool> _probeFunction(String lockData, TTLockFunction function) async {
     if (lockData.isEmpty) return false;
     try {
       return await runBle(
+        () => TTLock.lock.supportFunction(function, lockData),
+      );
+    } on Object {
+      return false;
+    }
+  }
+
+  /// `hideWifiCatOneSleepModeSetting` 置位 → 隐藏；空 lockData / 探测异常 → 不展示。
+  Future<bool> _probeShowPowerSaving(String lockData) async {
+    if (lockData.isEmpty) return false;
+    try {
+      final hide = await runBle(
         () => TTLock.lock.supportFunction(
-          TTLockFunction.wifiLockStaticIP,
+          TTLockFunction.hideWifiCatOneSleepModeSetting,
           lockData,
         ),
       );
+      return !hide;
     } on Object {
       return false;
     }
@@ -158,7 +177,8 @@ class WifiLockConfigNotifier extends _$WifiLockConfigNotifier {
           defaultGateway: current.supportsStaticIp ? defaultGateway : null,
           preferredDns: current.supportsStaticIp ? preferredDns : null,
           alternateDns: current.supportsStaticIp ? alternateDns : null,
-          powerSavingModeOn: powerSavingModeOn,
+          powerSavingModeOn:
+              current.supportsPowerSaving ? powerSavingModeOn : null,
         )
         .run();
     if (_disposed) return false;

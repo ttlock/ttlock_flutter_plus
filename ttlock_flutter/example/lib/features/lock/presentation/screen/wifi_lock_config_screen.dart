@@ -398,13 +398,16 @@ class _WifiLockConfigBody extends HookConsumerWidget {
                         ),
                       ),
                     ),
-                  const Divider(height: 1),
-                  SwitchListTile(
-                    key: const Key('wifi_config_power_saving'),
-                    title: Text(l10n.powerSavingMode),
-                    value: powerSavingEnabled,
-                    onChanged: (value) => powerSavingOverride.value = value,
-                  ),
+                  // 省电：hideWifiCatOneSleepModeSetting 未置位才展示。
+                  if (state.supportsPowerSaving) ...[
+                    const Divider(height: 1),
+                    SwitchListTile(
+                      key: const Key('wifi_config_power_saving'),
+                      title: Text(l10n.powerSavingMode),
+                      value: powerSavingEnabled,
+                      onChanged: (value) => powerSavingOverride.value = value,
+                    ),
+                  ],
                   // 静态 IP / DNS 同属 configIP；能力位不支持时整块隐藏。
                   if (state.supportsStaticIp) ...[
                     const Divider(height: 1),

@@ -285,6 +285,14 @@ void main() {
     final domain = _MockLockDomain();
     final ttlock = MockTTLockApi();
     stubTtlock(ttlock);
+    // hideWifiCatOneSleepModeSetting 置位 = 隐藏省电；测「可展示」时关掉该位。
+    when(
+      () =>
+          ttlock.supportFunction(any(), any(), timeout: any(named: 'timeout')),
+    ).thenAnswer((inv) async {
+      final fn = inv.positionalArguments[0] as TTLockFunction;
+      return fn != TTLockFunction.hideWifiCatOneSleepModeSetting;
+    });
     await pumpSettings(tester, domain: domain, ttlock: ttlock);
     for (final (_, key) in phase1CapabilityKeys) {
       expect(find.byKey(Key(key)), findsOneWidget, reason: key);
@@ -294,7 +302,26 @@ void main() {
     expect(find.byKey(unauthorizedAttemptKey), findsOneWidget);
   });
 
-  testWidgets('wifiLock=false 隐藏 settings_wifi_power_saving', (tester) async {
+  testWidgets(
+    'hideWifiCatOneSleepModeSetting=true 隐藏 settings_wifi_power_saving',
+    (tester) async {
+      final domain = _MockLockDomain();
+      final ttlock = MockTTLockApi();
+      stubTtlock(ttlock);
+      when(
+        () => ttlock.supportFunction(
+          any(),
+          any(),
+          timeout: any(named: 'timeout'),
+        ),
+      ).thenAnswer((_) async => true);
+      await pumpSettings(tester, domain: domain, ttlock: ttlock);
+      expect(find.byKey(wifiPowerSavingKey), findsNothing);
+      expect(find.byKey(const Key('settings_auto_lock')), findsOneWidget);
+    },
+  );
+
+  testWidgets('wifiLock=false 隐藏 settings_wifi_power_saving 读初值', (tester) async {
     final domain = _MockLockDomain();
     final ttlock = MockTTLockApi();
     stubTtlock(ttlock);
@@ -303,10 +330,11 @@ void main() {
           ttlock.supportFunction(any(), any(), timeout: any(named: 'timeout')),
     ).thenAnswer((inv) async {
       final fn = inv.positionalArguments[0] as TTLockFunction;
-      return fn != TTLockFunction.wifiLock;
+      // 关掉 hide* 以免显示门控干扰；无 wifiLock 时仍不读省电初值。
+      return fn != TTLockFunction.wifiLock &&
+          fn != TTLockFunction.hideWifiCatOneSleepModeSetting;
     });
     await pumpSettings(tester, domain: domain, ttlock: ttlock);
-    expect(find.byKey(wifiPowerSavingKey), findsNothing);
     expect(find.byKey(const Key('settings_auto_lock')), findsOneWidget);
     verifyNever(
       () => ttlock.getLockConfig(

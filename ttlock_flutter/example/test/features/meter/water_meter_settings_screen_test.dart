@@ -144,21 +144,24 @@ void main() {
   });
 
   testWidgets('设备信息逐行渲染，空值落占位符', (tester) async {
+    final syncAt = DateTime.fromMillisecondsSinceEpoch(1750748374000);
     await _pump(
       tester,
-      const WaterMeterEntity(
+      WaterMeterEntity(
         waterMeterId: 7,
         number: 'WM-7',
         mac: 'AA:W1',
-        syncM3Date: '2024-09-06',
+        syncM3Date: syncAt,
         featureValue: 'fv',
       ),
       firmware: _firmware,
     );
     expect(find.text('WM-7'), findsOneWidget);
     expect(find.text('AA:W1'), findsOneWidget);
-    // 水表 syncM3Date 是 String，直接展示。
-    expect(find.text('2024-09-06'), findsOneWidget);
+    expect(
+      find.text(syncAt.toLocal().toString().substring(0, 19)),
+      findsOneWidget,
+    );
     expect(find.text('—'), findsWidgets);
   });
 }

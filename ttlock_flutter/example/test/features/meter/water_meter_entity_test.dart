@@ -11,7 +11,7 @@ void main() {
       'modelNum': 'SN774-V01',
       'hardwareRevision': '1.3',
       'firmwareRevision': '1.1.27.250326',
-      'syncM3Date': '2025-06',
+      'syncM3Date': 1750748374000,
       'groupName': '1',
       'groupId': 92,
       'maxPower': '255',
@@ -22,7 +22,7 @@ void main() {
     expect(e.modelNum, 'SN774-V01');
     expect(e.hardwareRevision, '1.3');
     expect(e.firmwareRevision, '1.1.27.250326');
-    expect(e.syncM3Date, '2025-06');
+    expect(e.syncM3Date, DateTime.fromMillisecondsSinceEpoch(1750748374000));
     expect(e.groupName, '1');
     expect(e.groupId, 92);
     expect(e.maxPower, '255');

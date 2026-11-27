@@ -60,7 +60,7 @@ final class FingerprintAddNotifierProvider
 }
 
 String _$fingerprintAddNotifierHash() =>
-    r'8092a141d9f2e15084ba6bb95500b6eeff950b22';
+    r'ab42137cecff14aacdfd1a0a01dd9e026038efc2';
 
 final class FingerprintAddNotifierFamily extends $Family
     with

@@ -58,7 +58,7 @@ final class RemoteAddNotifierProvider
   }
 }
 
-String _$remoteAddNotifierHash() => r'25842486f4ee3e0dd5113eea9d15d014346b479e';
+String _$remoteAddNotifierHash() => r'9efd5672f7181d4dbc59ab557c45c7e3770957ac';
 
 final class RemoteAddNotifierFamily extends $Family
     with

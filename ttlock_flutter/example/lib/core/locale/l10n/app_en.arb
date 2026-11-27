@@ -212,6 +212,7 @@
   "hardwareRevision": "Hardware revision",
   "firmwareRevision": "Firmware revision",
   "syncSettingsFromLock": "Sync settings from lock",
+  "syncSettingsFromLockSuccess": "Settings synced",
   "refreshBattery": "Refresh battery",
   "syncDate": "Sync time",
   "checkUpgrade": "Check firmware",
