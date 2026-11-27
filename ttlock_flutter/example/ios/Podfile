@@ -1,5 +1,5 @@
-# Uncomment this line to define a global platform for your project
-# platform :ios, '13.0'
+# Xcode 15+/26+ 支持的最低部署版本为 15.0
+platform :ios, '15.0'
 
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
@@ -59,9 +59,12 @@ post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
 
-    next unless target.name.start_with?('permission_handler_apple')
-
     target.build_configurations.each do |config|
+      # 统一抬高 Pods 部署版本，避免 Xcode 对 <15.0 的 Target Integrity 报错
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+
+      next unless target.name.start_with?('permission_handler_apple')
+
       definitions = config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] || []
       config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] =
         (definitions + BLE_PERMISSION_DEFINITIONS).uniq

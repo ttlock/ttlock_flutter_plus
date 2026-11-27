@@ -52,11 +52,10 @@ assets/config.json
 .worktrees/
 
 # FVM
-.fvm/flutter_sdk
-.fvm/versions/
-.fvm/release
-.fvm/version
 .zcode/
 
 # AI agent docs
 docs/superpowers/
+
+# FVM Version Cache
+.fvm/
