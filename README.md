@@ -34,9 +34,9 @@ The plugin is not published to pub.dev (`publish_to: none`). Add a Git dependenc
 dependencies:
   ttlock_flutter:
     git:
-      url: https://github.com/ttlock/ttlock_flutter.git
+      url: https://github.com/ttlock/ttlock_flutter_plus.git
       path: ttlock_flutter
-      ref: mix   # use the release branch / tag your team ships
+      ref: main   # use the release branch / tag your team ships
 ```
 
 #### On-premise
@@ -47,9 +47,9 @@ Keep the same `ttlock_flutter` dependency, then **override** the Android / iOS i
 dependencies:
   ttlock_flutter:
     git:
-      url: https://github.com/ttlock/ttlock_flutter.git
+      url: https://github.com/ttlock/ttlock_flutter_plus.git
       path: ttlock_flutter
-      ref: mix
+      ref: main
 
 dependency_overrides:
   ttlock_flutter_android:
@@ -262,5 +262,5 @@ final sub = TTLock.upgrade.upgradeLockByPackage(
 
 ## Resources
 
-- Plugin repo: <https://github.com/ttlock/ttlock_flutter>
+- Plugin repo: <https://github.com/ttlock/ttlock_flutter_plus>
 - Cloud REST APIs: open-platform `cloud/` docs (lock init / lockData updates must pair with BLE operations)

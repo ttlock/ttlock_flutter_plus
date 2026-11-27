@@ -34,9 +34,9 @@
 dependencies:
   ttlock_flutter:
     git:
-      url: https://github.com/ttlock/ttlock_flutter.git
+      url: https://github.com/ttlock/ttlock_flutter_plus.git
       path: ttlock_flutter
-      ref: mix   # 按团队发布分支 / tag 调整
+      ref: main   # 按团队发布分支 / tag 调整
 ```
 
 #### 本地化（On-Premise）
@@ -47,9 +47,9 @@ dependencies:
 dependencies:
   ttlock_flutter:
     git:
-      url: https://github.com/ttlock/ttlock_flutter.git
+      url: https://github.com/ttlock/ttlock_flutter_plus.git
       path: ttlock_flutter
-      ref: mix
+      ref: main
 
 dependency_overrides:
   ttlock_flutter_android:
@@ -260,5 +260,5 @@ final sub = TTLock.upgrade.upgradeLockByPackage(
 
 ## 相关资源
 
-- 插件仓库：<https://github.com/ttlock/ttlock_flutter>
+- 插件仓库：<https://github.com/ttlock/ttlock_flutter_plus>
 - 云端 REST 接口文档见开放平台 `cloud/` 目录（锁初始化、更新锁数据等需与 BLE 操作配合）
