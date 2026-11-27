@@ -1,6 +1,6 @@
 # ttlock_flutter_ohos
 
-[`ttlock_flutter`](https://github.com/ttlock/ttlock_flutter) 联邦插件的 **OpenHarmony（OHOS）平台实现**。宿主 App 通常只依赖 **`ttlock_flutter`**，由它在 OHOS 上选用本包。
+[`ttlock_flutter`](https://github.com/ttlock/ttlock_flutter_plus) 联邦插件的 **OpenHarmony（OHOS）平台实现**。宿主 App 通常只依赖 **`ttlock_flutter`**，由它在 OHOS 上选用本包。
 
 ## 在技术栈中的位置
 
@@ -22,9 +22,9 @@ App  →  ttlock_flutter（Dart API）
 dependencies:
   ttlock_flutter:
     git:
-      url: https://github.com/ttlock/ttlock_flutter.git
+      url: https://github.com/ttlock/ttlock_flutter_plus.git
       path: ttlock_flutter
-      ref: mix
+      ref: main
 ```
 
 ```dart
