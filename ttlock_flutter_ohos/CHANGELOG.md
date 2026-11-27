@@ -1,3 +1,8 @@
 ## 0.0.1
 
-* TODO: Describe initial release.
+* OpenHarmony 平台实现：Pigeon Host API 对接鸿蒙 TTLock SDK，覆盖锁 / 网关 / 配件 / 门磁 / 水电表等主路径。
+* 注册升级通道并实现锁 / 网关 DFU（含 `upgradeLock` / `upgradeLockByPackage` / `upgradeGateway`）；`onCancel` 可中断升级。
+* 网关固件包、水电表 / 键盘升级等在 OHOS 上仍为未实现（见仓库 `PLATFORM_API_ZH.md`）。
+* 实现二维码相关 API；契约透传 `connectAddress`。
+* 统一原生错误为领域枚举；补齐 `lockConfig` / `featureValue` 枚举映射。
+* 对齐水电表扫描字段（version / timestamp）；独立门磁接线与依赖更新。

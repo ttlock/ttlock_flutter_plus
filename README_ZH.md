@@ -2,10 +2,11 @@
 
 [English](./README.md)
 
-`ttlock_flutter` 是通通锁（TTLock）本地化（On-Premise）场景下的 Flutter 插件，基于 **Federated Plugin + Pigeon** 提供强类型 `Future` / `Stream` API，统一覆盖智能锁、网关、无线钥匙 / 键盘、门磁、水电表以及**固件升级**等设备能力。
+`ttlock_flutter` 是通通锁（TTLock）的 Flutter 插件，基于 **Federated Plugin + Pigeon** 提供强类型 `Future` / `Stream` API，统一覆盖智能锁、网关、无线钥匙 / 键盘、门磁、水电表以及**固件升级**等设备能力。
 
 > 当前版本对应插件 **0.0.3**（以 `ttlock_flutter/pubspec.yaml` 为准）。  
-> 仅使用新版入口 `package:ttlock_flutter/ttlock.dart`；旧版 callback 风格（`ttlock_classic.dart` 等）已标记 Deprecated。
+> 推荐入口：`package:ttlock_flutter/ttlock.dart`（Future / Stream）。  
+> `ttlock_classic.dart` 等为 **Deprecated 兼容层**，便于从旧仓迁仓时少改业务代码；新功能请优先写新 API。从旧仓迁移见 [MIGRATION_ZH.md](./MIGRATION_ZH.md)。
 
 ## 能力一览
 
@@ -36,12 +37,11 @@ dependencies:
     git:
       url: https://github.com/ttlock/ttlock_flutter_plus.git
       path: ttlock_flutter
-      ref: main   # 按团队发布分支 / tag 调整
 ```
 
 #### 本地化（On-Premise）
 
-`ttlock_flutter` 依赖保持不变，再用 **`dependency_overrides`** 把 Android / iOS 实现覆写到 **`premise`** 分支（对应本地化 AAR `TTLockOnPremise` / CocoaPod `TTLockOnPremise`）：
+`ttlock_flutter` 依赖保持不变，再用 `dependency_overrides` 把 Android / iOS 实现覆写到 `premise` 分支（对应本地化 AAR `TTLockOnPremise` / CocoaPod `TTLockOnPremise`）：
 
 ```yaml
 dependencies:
@@ -49,7 +49,6 @@ dependencies:
     git:
       url: https://github.com/ttlock/ttlock_flutter_plus.git
       path: ttlock_flutter
-      ref: main
 
 dependency_overrides:
   ttlock_flutter_android:
@@ -255,6 +254,7 @@ final sub = TTLock.upgrade.upgradeLockByPackage(
 
 ## 详细文档
 
+- 从旧版 SDK 迁移（差异、步骤、Agent Skill）：[MIGRATION_ZH.md](./MIGRATION_ZH.md)
 - 三端 API 差异（仅列不可用项）：[PLATFORM_API_ZH.md](./PLATFORM_API_ZH.md)
 - BleGuard、超时、通用约定、错误码、模型、各模块 API 与场景示例，见开放平台 **Flutter SDK** 文档。
 

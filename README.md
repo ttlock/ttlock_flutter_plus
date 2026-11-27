@@ -2,10 +2,11 @@
 
 [中文文档](./README_ZH.md)
 
-`ttlock_flutter` is the TTLock Flutter plugin for on-premise deployments. It uses a **Federated Plugin + Pigeon** stack to expose typed `Future` / `Stream` APIs for smart locks, gateways, remote keys / keypads, door sensors, electric / water meters, and **firmware upgrade**.
+`ttlock_flutter` is the TTLock Flutter plugin. It uses a **Federated Plugin + Pigeon** stack to expose typed `Future` / `Stream` APIs for smart locks, gateways, remote keys / keypads, door sensors, electric / water meters, and **firmware upgrade**.
 
 > Plugin version: **0.0.3** (see `ttlock_flutter/pubspec.yaml`).  
-> Use `package:ttlock_flutter/ttlock.dart` only. Legacy callback entry points (`ttlock_classic.dart`, etc.) are Deprecated.
+> Preferred entry: `package:ttlock_flutter/ttlock.dart` (Future / Stream).  
+> `ttlock_classic.dart` and similar files are a **Deprecated compatibility layer** so apps can switch from the legacy repo with minimal code changes; prefer the new API for new work. Migration guide: [MIGRATION.md](./MIGRATION.md).
 
 ## Features
 
@@ -36,12 +37,11 @@ dependencies:
     git:
       url: https://github.com/ttlock/ttlock_flutter_plus.git
       path: ttlock_flutter
-      ref: main   # use the release branch / tag your team ships
 ```
 
 #### On-premise
 
-Keep the same `ttlock_flutter` dependency, then **override** the Android / iOS implementations to the **`premise`** branch (local AAR `TTLockOnPremise` / CocoaPod `TTLockOnPremise`):
+Keep the same `ttlock_flutter` dependency, then **override** the Android / iOS implementations to the `premise` branch (local AAR `TTLockOnPremise` / CocoaPod `TTLockOnPremise`):
 
 ```yaml
 dependencies:
@@ -49,7 +49,6 @@ dependencies:
     git:
       url: https://github.com/ttlock/ttlock_flutter_plus.git
       path: ttlock_flutter
-      ref: main
 
 dependency_overrides:
   ttlock_flutter_android:
@@ -257,6 +256,7 @@ final sub = TTLock.upgrade.upgradeLockByPackage(
 
 ## Documentation
 
+- Migrating from the legacy SDK (differences, steps, Agent Skill): [MIGRATION.md](./MIGRATION.md)
 - Platform API differences (unavailable APIs only): [PLATFORM_API.md](./PLATFORM_API.md)
 - Integration details (BleGuard, timeouts), conventions, error codes, models, API reference, and scenario guides: see the open-platform **Flutter SDK** docs.
 
