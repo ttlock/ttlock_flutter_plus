@@ -4,7 +4,7 @@
 
 `ttlock_flutter` 是通通锁（TTLock）的 Flutter 插件，基于 **Federated Plugin + Pigeon** 提供强类型 `Future` / `Stream` API，统一覆盖智能锁、网关、无线钥匙 / 键盘、门磁、水电表以及**固件升级**等设备能力。
 
-> 当前版本对应插件 **0.0.3**（以 `ttlock_flutter/pubspec.yaml` 为准）。  
+> 当前版本对应插件 **1.0.0**（以 `ttlock_flutter/pubspec.yaml` 为准）。MIT 许可证。  
 > 推荐入口：`package:ttlock_flutter/ttlock.dart`（Future / Stream）。  
 > `ttlock_classic.dart` 等为 **Deprecated 兼容层**，便于从旧仓迁仓时少改业务代码；新功能请优先写新 API。从旧仓迁移见 [MIGRATION_ZH.md](./MIGRATION_ZH.md)。
 

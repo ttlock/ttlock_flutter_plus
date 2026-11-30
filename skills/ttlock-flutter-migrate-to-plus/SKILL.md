@@ -19,7 +19,7 @@ description: >-
 | **B. 再迁新 API** | 改为 `ttlock.dart` 的 `TTLock.lock` / `gateway` / `upgrade` 等 **Future / Stream** |
 
 > `ttlock_classic.dart` 等是 **plus 内的 Deprecated 兼容层**（转发到新实现），**不是**旧仓 SDK。勿把「仍在用 classic」当成未迁依赖。  
-> 对外依赖以仓库 `README_ZH.md` / [MIGRATION_ZH.md](../../MIGRATION_ZH.md) 为准。插件约 **0.0.3**。
+> 对外依赖以仓库 `README_ZH.md` / [MIGRATION_ZH.md](../../MIGRATION_ZH.md) 为准。插件 **1.0.0**。
 
 ## 何时启用
 

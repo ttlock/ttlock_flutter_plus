@@ -3,7 +3,7 @@
 [English](./MIGRATION.md)
 
 面向仍依赖旧插件仓（`github.com/ttlock/ttlock_flutter`，`ref: main` / `premise`）的开发者。  
-新版仓库：[`ttlock/ttlock_flutter_plus`](https://github.com/ttlock/ttlock_flutter_plus)，当前插件约 **0.0.3**。
+新版仓库：[`ttlock/ttlock_flutter_plus`](https://github.com/ttlock/ttlock_flutter_plus)，当前插件 **1.0.0**。
 
 完整接入说明见 [README_ZH.md](./README_ZH.md)。
 

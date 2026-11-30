@@ -4,7 +4,7 @@
 
 `ttlock_flutter` is the TTLock Flutter plugin. It uses a **Federated Plugin + Pigeon** stack to expose typed `Future` / `Stream` APIs for smart locks, gateways, remote keys / keypads, door sensors, electric / water meters, and **firmware upgrade**.
 
-> Plugin version: **0.0.3** (see `ttlock_flutter/pubspec.yaml`).  
+> Plugin version: **1.0.0** (see `ttlock_flutter/pubspec.yaml`). MIT License.  
 > Preferred entry: `package:ttlock_flutter/ttlock.dart` (Future / Stream).  
 > `ttlock_classic.dart` and similar files are a **Deprecated compatibility layer** so apps can switch from the legacy repo with minimal code changes; prefer the new API for new work. Migration guide: [MIGRATION.md](./MIGRATION.md).
 

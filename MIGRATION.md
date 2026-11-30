@@ -3,7 +3,7 @@
 [中文文档](./MIGRATION_ZH.md)
 
 For apps still depending on the legacy plugin repo (`github.com/ttlock/ttlock_flutter`, `ref: main` / `premise`).  
-New repo: [`ttlock/ttlock_flutter_plus`](https://github.com/ttlock/ttlock_flutter_plus). Plugin version ~**0.0.3**.
+New repo: [`ttlock/ttlock_flutter_plus`](https://github.com/ttlock/ttlock_flutter_plus). Plugin version **1.0.0**.
 
 Full integration guide: [README.md](./README.md).
 
