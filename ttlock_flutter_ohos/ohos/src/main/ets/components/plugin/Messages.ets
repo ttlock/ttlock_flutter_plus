@@ -633,21 +633,21 @@ export class TTLiftWorkActivateTypeEnum {
 }
 
 /*
-*  省电模式工作类型。
+*  取电开关工作类型。
 * 
 *  Generated enum from Pigeon that represents data sent in messages.
 */
 export enum TTPowerSaverWorkType {
-  /* 全部卡。*/
+  /* 任意卡取电。*/
   ALL_CARDS,
-  /* 酒店卡。*/
+  /* 本酒店卡取电。*/
   HOTEL_CARD,
-  /* 房卡。*/
+  /* 房卡取电。*/
   ROOM_CARD
 }
 
 /*
-*  省电模式工作类型。
+*  取电开关工作类型。
 * 
 *  Generated enum Companion class from Pigeon that represents data sent 
    in messages.Do not delete otherwise enum type data transfer will be failed
@@ -1181,7 +1181,7 @@ export enum TTLockFunction {
   LINK_LOCK,
   /* id: 95 — 清空密码与动态密码设置。*/
   CLEAR_PASSCODE_AND_DYNAMIC_PASSCODE_SETTING,
-  /* id: 96 — 省电模式支持 WiFi。*/
+  /* id: 96 — 取电开关支持 WiFi。*/
   POWER_SAVER_SUPPORT_WIFI,
   /* id: 97 — 蓝牙广播设置。*/
   BLUETOOTH_ADVERTISING_SETTING,
@@ -1529,7 +1529,7 @@ export class TTPalmVeinErrorCodeEnum {
 }
 
 /*
-*  升级进度状态。按名称映射，禁止用 iOS `UpgradeOpration` raw 值当下标。
+*  升级进度状态。
 * 
 *  Generated enum from Pigeon that represents data sent in messages.
 */
@@ -1543,7 +1543,7 @@ export enum TTUpgradeStatus {
 }
 
 /*
-*  升级进度状态。按名称映射，禁止用 iOS `UpgradeOpration` raw 值当下标。
+*  升级进度状态。
 * 
 *  Generated enum Companion class from Pigeon that represents data sent 
    in messages.Do not delete otherwise enum type data transfer will be failed
@@ -1556,7 +1556,7 @@ export class TTUpgradeStatusEnum {
 }
 
 /*
-*  升级流阶段。`success` 对应完成，不是 [TTUpgradeStatus]。
+*  升级流阶段。
 * 
 *  Generated enum from Pigeon that represents data sent in messages.
 */
@@ -1568,7 +1568,7 @@ export enum TTUpgradePhase {
 }
 
 /*
-*  升级流阶段。`success` 对应完成，不是 [TTUpgradeStatus]。
+*  升级流阶段。
 * 
 *  Generated enum Companion class from Pigeon that represents data sent 
    in messages.Do not delete otherwise enum type data transfer will be failed
@@ -1606,12 +1606,12 @@ export class TTDfuTypeEnum {
 }
 
 /*
-*  升级错误码。`success` 仅为占位，对齐旧 ordinal，业务失败不用。
+*  升级错误码。
 * 
 *  Generated enum from Pigeon that represents data sent in messages.
 */
 export enum TTLockUpgradeError {
-  /* 占位成功，业务失败不用。*/
+  /* 成功，仅用于占位。*/
   SUCCESS,
   /* 外设蓝牙关闭。*/
   PERIPHERAL_POWERED_OFF,
@@ -1636,7 +1636,7 @@ export enum TTLockUpgradeError {
 }
 
 /*
-*  升级错误码。`success` 仅为占位，对齐旧 ordinal，业务失败不用。
+*  升级错误码。
 * 
 *  Generated enum Companion class from Pigeon that represents data sent 
    in messages.Do not delete otherwise enum type data transfer will be failed
@@ -2833,6 +2833,82 @@ export class TTWifiInfoModel {
     let wifiRssiObject: Object = arr[1];
     const wifiRssi: number = wifiRssiObject as number;
     return new TTWifiInfoModel(wifiMac, wifiRssi);
+  }
+}
+
+/*
+*  WiFi 省电时间段。
+* 
+*  [weekDay] 1=周一 … 7=周日。
+*  [startTime]、[endTime] 自 0 点起的分钟数；全天用 0,0。
+* 
+*  Generated class from Pigeon that represents data sent in messages.
+*/
+export class TTWifiPowerSavingTimeModel {
+  private weekDay: number;
+
+  public setWeekDay(weekDay: number): void {
+    this.weekDay = weekDay;
+  }
+
+  getWeekDay(): number{
+    return this.weekDay;
+  }
+
+  private startTime: number;
+
+  public setStartTime(startTime: number): void {
+    this.startTime = startTime;
+  }
+
+  getStartTime(): number{
+    return this.startTime;
+  }
+
+  private endTime: number;
+
+  public setEndTime(endTime: number): void {
+    this.endTime = endTime;
+  }
+
+  getEndTime(): number{
+    return this.endTime;
+  }
+
+  constructor(weekDay: number, startTime: number, endTime: number) {
+    this.weekDay = weekDay;
+    this.startTime = startTime;
+    this.endTime = endTime;
+  }
+
+  toList(): Array<Object | null> {
+    let arr: Array<Object | null> = new Array<Object | null>();
+    if (this.weekDay === undefined || this.weekDay === null) {
+      arr.push(null);
+    } else {
+      arr.push(this.weekDay);
+    }
+    if (this.startTime === undefined || this.startTime === null) {
+      arr.push(null);
+    } else {
+      arr.push(this.startTime);
+    }
+    if (this.endTime === undefined || this.endTime === null) {
+      arr.push(null);
+    } else {
+      arr.push(this.endTime);
+    }
+    return arr;
+  }
+
+  static fromList(arr: Object[]): TTWifiPowerSavingTimeModel {
+    let weekDayObject: Object = arr[0];
+    const weekDay: number = weekDayObject as number;
+    let startTimeObject: Object = arr[1];
+    const startTime: number = startTimeObject as number;
+    let endTimeObject: Object = arr[2];
+    const endTime: number = endTimeObject as number;
+    return new TTWifiPowerSavingTimeModel(weekDay, startTime, endTime);
   }
 }
 
@@ -7266,88 +7342,90 @@ export class PigeonCodec extends StandardMessageCodec {
       case this.getByte(180):
         return TTWifiInfoModel.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(181):
-        return CameraLockWifiResult.fromList(super.readValue(buffer) as Object[]);
+        return TTWifiPowerSavingTimeModel.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(182):
-        return TTLockSystemModel.fromList(super.readValue(buffer) as Object[]);
+        return CameraLockWifiResult.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(183):
-        return AccessoryElectricQuantityResult.fromList(super.readValue(buffer) as Object[]);
+        return TTLockSystemModel.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(184):
-        return TTPassageModeModel.fromList(super.readValue(buffer) as Object[]);
+        return AccessoryElectricQuantityResult.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(185):
-        return TTLockScanModel.fromList(super.readValue(buffer) as Object[]);
+        return TTPassageModeModel.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(186):
-        return TTPasscodeModel.fromList(super.readValue(buffer) as Object[]);
+        return TTLockScanModel.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(187):
-        return TTICCardModel.fromList(super.readValue(buffer) as Object[]);
+        return TTPasscodeModel.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(188):
-        return TTFingerprintModel.fromList(super.readValue(buffer) as Object[]);
+        return TTICCardModel.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(189):
-        return TTPalmVeinModel.fromList(super.readValue(buffer) as Object[]);
+        return TTFingerprintModel.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(190):
-        return TTQrCodeModel.fromList(super.readValue(buffer) as Object[]);
+        return TTPalmVeinModel.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(191):
-        return TTGatewayScanModel.fromList(super.readValue(buffer) as Object[]);
+        return TTQrCodeModel.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(192):
-        return GatewayDeviceInfo.fromList(super.readValue(buffer) as Object[]);
+        return TTGatewayScanModel.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(193):
-        return TTRemoteAccessoryScanModel.fromList(super.readValue(buffer) as Object[]);
+        return GatewayDeviceInfo.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(194):
-        return TTStandaloneDoorSensorInitParams.fromList(super.readValue(buffer) as Object[]);
+        return TTRemoteAccessoryScanModel.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(195):
-        return TTStandaloneDoorSensorScanModel.fromList(super.readValue(buffer) as Object[]);
+        return TTStandaloneDoorSensorInitParams.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(196):
-        return TTStandaloneDoorSensorInfo.fromList(super.readValue(buffer) as Object[]);
+        return TTStandaloneDoorSensorScanModel.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(197):
-        return TTMeterScanModel.fromList(super.readValue(buffer) as Object[]);
+        return TTStandaloneDoorSensorInfo.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(198):
-        return TTWaterMeterInitResult.fromList(super.readValue(buffer) as Object[]);
+        return TTMeterScanModel.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(199):
-        return TTElectricMeterInitResult.fromList(super.readValue(buffer) as Object[]);
+        return TTWaterMeterInitResult.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(200):
-        return TTWifiScanResult.fromList(super.readValue(buffer) as Object[]);
+        return TTElectricMeterInitResult.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(201):
-        return TTWifiScanEntry.fromList(super.readValue(buffer) as Object[]);
+        return TTWifiScanResult.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(202):
-        return RemoteKeypadInitResult.fromList(super.readValue(buffer) as Object[]);
+        return TTWifiScanEntry.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(203):
-        return MultifunctionalKeypadInitResult.fromList(super.readValue(buffer) as Object[]);
+        return RemoteKeypadInitResult.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(204):
-        return WaterMeterDeviceInfo.fromList(super.readValue(buffer) as Object[]);
+        return MultifunctionalKeypadInitResult.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(205):
-        return ElectricMeterDeviceInfo.fromList(super.readValue(buffer) as Object[]);
+        return WaterMeterDeviceInfo.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(206):
-        return TTWaterMeterInitParam.fromList(super.readValue(buffer) as Object[]);
+        return ElectricMeterDeviceInfo.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(207):
-        return TTElectricMeterInitParam.fromList(super.readValue(buffer) as Object[]);
+        return TTWaterMeterInitParam.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(208):
-        return AddCardEvent.fromList(super.readValue(buffer) as Object[]);
+        return TTElectricMeterInitParam.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(209):
-        return AddFingerprintEvent.fromList(super.readValue(buffer) as Object[]);
+        return AddCardEvent.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(210):
-        return AddFaceEvent.fromList(super.readValue(buffer) as Object[]);
+        return AddFingerprintEvent.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(211):
-        return AddPalmVeinEvent.fromList(super.readValue(buffer) as Object[]);
+        return AddFaceEvent.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(212):
-        return TTUpgradeEvent.fromList(super.readValue(buffer) as Object[]);
+        return AddPalmVeinEvent.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(213):
-        return TTUpgradeLockParam.fromList(super.readValue(buffer) as Object[]);
+        return TTUpgradeEvent.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(214):
-        return TTUpgradeLockByPackageParam.fromList(super.readValue(buffer) as Object[]);
+        return TTUpgradeLockParam.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(215):
-        return TTUpgradeGatewayParam.fromList(super.readValue(buffer) as Object[]);
+        return TTUpgradeLockByPackageParam.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(216):
-        return TTUpgradeGatewayByPackageParam.fromList(super.readValue(buffer) as Object[]);
+        return TTUpgradeGatewayParam.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(217):
-        return TTUpgradeWaterMeterParam.fromList(super.readValue(buffer) as Object[]);
+        return TTUpgradeGatewayByPackageParam.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(218):
-        return TTUpgradeWaterMeterByPackageParam.fromList(super.readValue(buffer) as Object[]);
+        return TTUpgradeWaterMeterParam.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(219):
-        return TTUpgradeElectricMeterParam.fromList(super.readValue(buffer) as Object[]);
+        return TTUpgradeWaterMeterByPackageParam.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(220):
-        return TTUpgradeElectricMeterByPackageParam.fromList(super.readValue(buffer) as Object[]);
+        return TTUpgradeElectricMeterParam.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(221):
-        return TTUpgradeKeypadParam.fromList(super.readValue(buffer) as Object[]);
+        return TTUpgradeElectricMeterByPackageParam.fromList(super.readValue(buffer) as Object[]);
       case this.getByte(222):
+        return TTUpgradeKeypadParam.fromList(super.readValue(buffer) as Object[]);
+      case this.getByte(223):
         return TTUpgradeKeypadByPackageParam.fromList(super.readValue(buffer) as Object[]);
       default:
         return super.readValueOfType(type, buffer);
@@ -7511,131 +7589,134 @@ export class PigeonCodec extends StandardMessageCodec {
     } else if (value instanceof TTWifiInfoModel) {
       stream.writeUint8(this.getByte(180));
       this.writeValue(stream, (value as TTWifiInfoModel).toList());
-    } else if (value instanceof CameraLockWifiResult) {
+    } else if (value instanceof TTWifiPowerSavingTimeModel) {
       stream.writeUint8(this.getByte(181));
+      this.writeValue(stream, (value as TTWifiPowerSavingTimeModel).toList());
+    } else if (value instanceof CameraLockWifiResult) {
+      stream.writeUint8(this.getByte(182));
       this.writeValue(stream, (value as CameraLockWifiResult).toList());
     } else if (value instanceof TTLockSystemModel) {
-      stream.writeUint8(this.getByte(182));
+      stream.writeUint8(this.getByte(183));
       this.writeValue(stream, (value as TTLockSystemModel).toList());
     } else if (value instanceof AccessoryElectricQuantityResult) {
-      stream.writeUint8(this.getByte(183));
+      stream.writeUint8(this.getByte(184));
       this.writeValue(stream, (value as AccessoryElectricQuantityResult).toList());
     } else if (value instanceof TTPassageModeModel) {
-      stream.writeUint8(this.getByte(184));
+      stream.writeUint8(this.getByte(185));
       this.writeValue(stream, (value as TTPassageModeModel).toList());
     } else if (value instanceof TTLockScanModel) {
-      stream.writeUint8(this.getByte(185));
+      stream.writeUint8(this.getByte(186));
       this.writeValue(stream, (value as TTLockScanModel).toList());
     } else if (value instanceof TTPasscodeModel) {
-      stream.writeUint8(this.getByte(186));
+      stream.writeUint8(this.getByte(187));
       this.writeValue(stream, (value as TTPasscodeModel).toList());
     } else if (value instanceof TTICCardModel) {
-      stream.writeUint8(this.getByte(187));
+      stream.writeUint8(this.getByte(188));
       this.writeValue(stream, (value as TTICCardModel).toList());
     } else if (value instanceof TTFingerprintModel) {
-      stream.writeUint8(this.getByte(188));
+      stream.writeUint8(this.getByte(189));
       this.writeValue(stream, (value as TTFingerprintModel).toList());
     } else if (value instanceof TTPalmVeinModel) {
-      stream.writeUint8(this.getByte(189));
+      stream.writeUint8(this.getByte(190));
       this.writeValue(stream, (value as TTPalmVeinModel).toList());
     } else if (value instanceof TTQrCodeModel) {
-      stream.writeUint8(this.getByte(190));
+      stream.writeUint8(this.getByte(191));
       this.writeValue(stream, (value as TTQrCodeModel).toList());
     } else if (value instanceof TTGatewayScanModel) {
-      stream.writeUint8(this.getByte(191));
+      stream.writeUint8(this.getByte(192));
       this.writeValue(stream, (value as TTGatewayScanModel).toList());
     } else if (value instanceof GatewayDeviceInfo) {
-      stream.writeUint8(this.getByte(192));
+      stream.writeUint8(this.getByte(193));
       this.writeValue(stream, (value as GatewayDeviceInfo).toList());
     } else if (value instanceof TTRemoteAccessoryScanModel) {
-      stream.writeUint8(this.getByte(193));
+      stream.writeUint8(this.getByte(194));
       this.writeValue(stream, (value as TTRemoteAccessoryScanModel).toList());
     } else if (value instanceof TTStandaloneDoorSensorInitParams) {
-      stream.writeUint8(this.getByte(194));
+      stream.writeUint8(this.getByte(195));
       this.writeValue(stream, (value as TTStandaloneDoorSensorInitParams).toList());
     } else if (value instanceof TTStandaloneDoorSensorScanModel) {
-      stream.writeUint8(this.getByte(195));
+      stream.writeUint8(this.getByte(196));
       this.writeValue(stream, (value as TTStandaloneDoorSensorScanModel).toList());
     } else if (value instanceof TTStandaloneDoorSensorInfo) {
-      stream.writeUint8(this.getByte(196));
+      stream.writeUint8(this.getByte(197));
       this.writeValue(stream, (value as TTStandaloneDoorSensorInfo).toList());
     } else if (value instanceof TTMeterScanModel) {
-      stream.writeUint8(this.getByte(197));
+      stream.writeUint8(this.getByte(198));
       this.writeValue(stream, (value as TTMeterScanModel).toList());
     } else if (value instanceof TTWaterMeterInitResult) {
-      stream.writeUint8(this.getByte(198));
+      stream.writeUint8(this.getByte(199));
       this.writeValue(stream, (value as TTWaterMeterInitResult).toList());
     } else if (value instanceof TTElectricMeterInitResult) {
-      stream.writeUint8(this.getByte(199));
+      stream.writeUint8(this.getByte(200));
       this.writeValue(stream, (value as TTElectricMeterInitResult).toList());
     } else if (value instanceof TTWifiScanResult) {
-      stream.writeUint8(this.getByte(200));
+      stream.writeUint8(this.getByte(201));
       this.writeValue(stream, (value as TTWifiScanResult).toList());
     } else if (value instanceof TTWifiScanEntry) {
-      stream.writeUint8(this.getByte(201));
+      stream.writeUint8(this.getByte(202));
       this.writeValue(stream, (value as TTWifiScanEntry).toList());
     } else if (value instanceof RemoteKeypadInitResult) {
-      stream.writeUint8(this.getByte(202));
+      stream.writeUint8(this.getByte(203));
       this.writeValue(stream, (value as RemoteKeypadInitResult).toList());
     } else if (value instanceof MultifunctionalKeypadInitResult) {
-      stream.writeUint8(this.getByte(203));
+      stream.writeUint8(this.getByte(204));
       this.writeValue(stream, (value as MultifunctionalKeypadInitResult).toList());
     } else if (value instanceof WaterMeterDeviceInfo) {
-      stream.writeUint8(this.getByte(204));
+      stream.writeUint8(this.getByte(205));
       this.writeValue(stream, (value as WaterMeterDeviceInfo).toList());
     } else if (value instanceof ElectricMeterDeviceInfo) {
-      stream.writeUint8(this.getByte(205));
+      stream.writeUint8(this.getByte(206));
       this.writeValue(stream, (value as ElectricMeterDeviceInfo).toList());
     } else if (value instanceof TTWaterMeterInitParam) {
-      stream.writeUint8(this.getByte(206));
+      stream.writeUint8(this.getByte(207));
       this.writeValue(stream, (value as TTWaterMeterInitParam).toList());
     } else if (value instanceof TTElectricMeterInitParam) {
-      stream.writeUint8(this.getByte(207));
+      stream.writeUint8(this.getByte(208));
       this.writeValue(stream, (value as TTElectricMeterInitParam).toList());
     } else if (value instanceof AddCardEvent) {
-      stream.writeUint8(this.getByte(208));
+      stream.writeUint8(this.getByte(209));
       this.writeValue(stream, (value as AddCardEvent).toList());
     } else if (value instanceof AddFingerprintEvent) {
-      stream.writeUint8(this.getByte(209));
+      stream.writeUint8(this.getByte(210));
       this.writeValue(stream, (value as AddFingerprintEvent).toList());
     } else if (value instanceof AddFaceEvent) {
-      stream.writeUint8(this.getByte(210));
+      stream.writeUint8(this.getByte(211));
       this.writeValue(stream, (value as AddFaceEvent).toList());
     } else if (value instanceof AddPalmVeinEvent) {
-      stream.writeUint8(this.getByte(211));
+      stream.writeUint8(this.getByte(212));
       this.writeValue(stream, (value as AddPalmVeinEvent).toList());
     } else if (value instanceof TTUpgradeEvent) {
-      stream.writeUint8(this.getByte(212));
+      stream.writeUint8(this.getByte(213));
       this.writeValue(stream, (value as TTUpgradeEvent).toList());
     } else if (value instanceof TTUpgradeLockParam) {
-      stream.writeUint8(this.getByte(213));
+      stream.writeUint8(this.getByte(214));
       this.writeValue(stream, (value as TTUpgradeLockParam).toList());
     } else if (value instanceof TTUpgradeLockByPackageParam) {
-      stream.writeUint8(this.getByte(214));
+      stream.writeUint8(this.getByte(215));
       this.writeValue(stream, (value as TTUpgradeLockByPackageParam).toList());
     } else if (value instanceof TTUpgradeGatewayParam) {
-      stream.writeUint8(this.getByte(215));
+      stream.writeUint8(this.getByte(216));
       this.writeValue(stream, (value as TTUpgradeGatewayParam).toList());
     } else if (value instanceof TTUpgradeGatewayByPackageParam) {
-      stream.writeUint8(this.getByte(216));
+      stream.writeUint8(this.getByte(217));
       this.writeValue(stream, (value as TTUpgradeGatewayByPackageParam).toList());
     } else if (value instanceof TTUpgradeWaterMeterParam) {
-      stream.writeUint8(this.getByte(217));
+      stream.writeUint8(this.getByte(218));
       this.writeValue(stream, (value as TTUpgradeWaterMeterParam).toList());
     } else if (value instanceof TTUpgradeWaterMeterByPackageParam) {
-      stream.writeUint8(this.getByte(218));
+      stream.writeUint8(this.getByte(219));
       this.writeValue(stream, (value as TTUpgradeWaterMeterByPackageParam).toList());
     } else if (value instanceof TTUpgradeElectricMeterParam) {
-      stream.writeUint8(this.getByte(219));
+      stream.writeUint8(this.getByte(220));
       this.writeValue(stream, (value as TTUpgradeElectricMeterParam).toList());
     } else if (value instanceof TTUpgradeElectricMeterByPackageParam) {
-      stream.writeUint8(this.getByte(220));
+      stream.writeUint8(this.getByte(221));
       this.writeValue(stream, (value as TTUpgradeElectricMeterByPackageParam).toList());
     } else if (value instanceof TTUpgradeKeypadParam) {
-      stream.writeUint8(this.getByte(221));
+      stream.writeUint8(this.getByte(222));
       this.writeValue(stream, (value as TTUpgradeKeypadParam).toList());
     } else if (value instanceof TTUpgradeKeypadByPackageParam) {
-      stream.writeUint8(this.getByte(222));
+      stream.writeUint8(this.getByte(223));
       this.writeValue(stream, (value as TTUpgradeKeypadByPackageParam).toList());
     } else {
       super.writeValue(stream, value);
@@ -8212,14 +8293,14 @@ export abstract class TTLockHostApi {
   */
   abstract setLiftWorkMode(type: TTLiftWorkActivateType , lockData: string , result: Result<void>): void;
   /*
-  *  设置省电工作模式。
+  *  设置取电开关工作模式。
   * 
-  *  [type] 省电工作模式类型。
+  *  [type] 取电开关工作模式类型。
   *  [lockData] 锁凭证。
   */
   abstract setPowerSaverWorkMode(type: TTPowerSaverWorkType , lockData: string , result: Result<void>): void;
   /*
-  *  设置省电可控锁。
+  *  设置取电开关可控锁。
   * 
   *  [lockMac] 可控锁 MAC 地址。
   *  [lockData] 锁凭证。
@@ -8293,6 +8374,34 @@ export abstract class TTLockHostApi {
   *  [lockData] 锁凭证。
   */
   abstract configCameraLockWifi(wifiName: string , wifiPassword: string , lockData: string , result: Result<CameraLockWifiResult>): void;
+  /*
+  *  配置 WiFi 省电时间段。
+  * 
+  *  需要能力位 [TTLockFunction.wifiPowerSavingTime]（特征值 83）。
+  *  设置成功后业务侧视为省电开启；关闭仍用 [setLockConfig] + [TTLockConfig.wifiLockPowerSavingMode]。
+  * 
+  *  [weekDays] 星期列表，1=周一 … 7=周日。
+  *  [startTime]、[endTime] 自 0 点起的分钟数；全天用 0,0。
+  *  [lockData] 锁凭证。
+  */
+  abstract configWifiPowerSavingTimes(weekDays: Array<number> , startTime: number , endTime: number , lockData: string , result: Result<void>): void;
+  /*
+  *  获取 WiFi 省电时间段列表。
+  * 
+  *  需要能力位 [TTLockFunction.wifiPowerSavingTime]（特征值 83）。
+  * 
+  *  [lockData] 锁凭证。
+  */
+  abstract getWifiPowerSavingTimes(lockData: string , result: Result<Array<TTWifiPowerSavingTimeModel>>): void;
+  /*
+  *  清除全部 WiFi 省电时间段。
+  * 
+  *  需要能力位 [TTLockFunction.wifiPowerSavingTime]（特征值 83）。
+  *  不会自动关闭省电开关；关闭仍用 [setLockConfig] + [TTLockConfig.wifiLockPowerSavingMode]。
+  * 
+  *  [lockData] 锁凭证。
+  */
+  abstract clearWifiPowerSavingTimes(lockData: string , result: Result<void>): void;
   /*
   *  设置音量。
   * 
@@ -11466,6 +11575,114 @@ export abstract class TTLockHostApi {
               let resultCallback: Result<CameraLockWifiResult> = new ResultImp();
 
               api!.configCameraLockWifi(args[0] as string, args[1] as string, args[2] as string, resultCallback);
+            } });
+      } else {
+        channel.setMessageHandler(null);
+      }
+    }
+    {
+      let channel: BasicMessageChannel<Object> =
+          new BasicMessageChannel(
+              binaryMessenger, 'dev.flutter.pigeon.ttlock_flutter.TTLockHostApi.configWifiPowerSavingTimes' + separatedMessageChannelSuffix, TTLockHostApi.getCodec());
+      if (api != null) {
+        channel.setMessageHandler({
+            onMessage(message: Object ,reply: Reply<Object> ) {
+              if (!(Array.isArray(message))) {
+                  reply.reply(wrapError(new Error('Invalid Pigeon message: expected List.')));
+                  return;
+              }
+              let args: Array<Object> = message as Array<Object>;
+              if (args.length < 4) {
+                  reply.reply(wrapError(new Error('Invalid Pigeon message: expected at least 4 argument(s).')));
+                  return;
+              }
+              class ResultImp implements Result<void>{
+                    success(result: void): void {
+                      let res: Array<Object | null> = [];
+                      res.push(null);
+                      reply.reply(res);
+                    }
+
+                    error(error: Error): void {
+                      let wrappedError: Array<Object | null> = wrapError(error);
+                      reply.reply(wrappedError);
+                    }
+              }
+              let resultCallback: Result<void> = new ResultImp();
+
+              api!.configWifiPowerSavingTimes(args[0] as Array<number>, args[1] as number, args[2] as number, args[3] as string, resultCallback);
+            } });
+      } else {
+        channel.setMessageHandler(null);
+      }
+    }
+    {
+      let channel: BasicMessageChannel<Object> =
+          new BasicMessageChannel(
+              binaryMessenger, 'dev.flutter.pigeon.ttlock_flutter.TTLockHostApi.getWifiPowerSavingTimes' + separatedMessageChannelSuffix, TTLockHostApi.getCodec());
+      if (api != null) {
+        channel.setMessageHandler({
+            onMessage(message: Object ,reply: Reply<Object> ) {
+              if (!(Array.isArray(message))) {
+                  reply.reply(wrapError(new Error('Invalid Pigeon message: expected List.')));
+                  return;
+              }
+              let args: Array<Object> = message as Array<Object>;
+              if (args.length < 1) {
+                  reply.reply(wrapError(new Error('Invalid Pigeon message: expected at least 1 argument(s).')));
+                  return;
+              }
+              class ResultImp implements Result<Array<TTWifiPowerSavingTimeModel>>{
+                    success(result: Array<TTWifiPowerSavingTimeModel>): void {
+                      let res: Array<Object | null> = [];
+                      res.push(result);
+                      reply.reply(res);
+                    }
+
+                    error(error: Error): void {
+                      let wrappedError: Array<Object | null> = wrapError(error);
+                      reply.reply(wrappedError);
+                    }
+              }
+              let resultCallback: Result<Array<TTWifiPowerSavingTimeModel>> = new ResultImp();
+
+              api!.getWifiPowerSavingTimes(args[0] as string, resultCallback);
+            } });
+      } else {
+        channel.setMessageHandler(null);
+      }
+    }
+    {
+      let channel: BasicMessageChannel<Object> =
+          new BasicMessageChannel(
+              binaryMessenger, 'dev.flutter.pigeon.ttlock_flutter.TTLockHostApi.clearWifiPowerSavingTimes' + separatedMessageChannelSuffix, TTLockHostApi.getCodec());
+      if (api != null) {
+        channel.setMessageHandler({
+            onMessage(message: Object ,reply: Reply<Object> ) {
+              if (!(Array.isArray(message))) {
+                  reply.reply(wrapError(new Error('Invalid Pigeon message: expected List.')));
+                  return;
+              }
+              let args: Array<Object> = message as Array<Object>;
+              if (args.length < 1) {
+                  reply.reply(wrapError(new Error('Invalid Pigeon message: expected at least 1 argument(s).')));
+                  return;
+              }
+              class ResultImp implements Result<void>{
+                    success(result: void): void {
+                      let res: Array<Object | null> = [];
+                      res.push(null);
+                      reply.reply(res);
+                    }
+
+                    error(error: Error): void {
+                      let wrappedError: Array<Object | null> = wrapError(error);
+                      reply.reply(wrappedError);
+                    }
+              }
+              let resultCallback: Result<void> = new ResultImp();
+
+              api!.clearWifiPowerSavingTimes(args[0] as string, resultCallback);
             } });
       } else {
         channel.setMessageHandler(null);

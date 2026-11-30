@@ -1918,6 +1918,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get powerSavingMode => 'Power saving mode';
 
   @override
+  String get wifiPowerSavingSlot => 'Power saving period';
+
+  @override
+  String get wifiPowerSavingAddSlot => 'Add period';
+
+  @override
+  String get wifiPowerSavingNeedSlots => 'Add at least one power saving period';
+
+  @override
   String get advancedSettings => 'Advanced settings';
 
   @override

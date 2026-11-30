@@ -3758,6 +3758,24 @@ abstract class AppLocalizations {
   /// **'省电模式'**
   String get powerSavingMode;
 
+  /// No description provided for @wifiPowerSavingSlot.
+  ///
+  /// In zh, this message translates to:
+  /// **'省电时段'**
+  String get wifiPowerSavingSlot;
+
+  /// No description provided for @wifiPowerSavingAddSlot.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加时段'**
+  String get wifiPowerSavingAddSlot;
+
+  /// No description provided for @wifiPowerSavingNeedSlots.
+  ///
+  /// In zh, this message translates to:
+  /// **'请至少添加一个省电时段'**
+  String get wifiPowerSavingNeedSlots;
+
   /// No description provided for @advancedSettings.
   ///
   /// In zh, this message translates to:

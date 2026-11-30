@@ -650,6 +650,26 @@ class TTLockApi {
           timeout: timeout,
           method: 'configCameraLockWifi');
 
+  Future<void> configWifiPowerSavingTimes(
+          List<int> weekDays, int startTime, int endTime, String lockData,
+          {Duration? timeout}) =>
+      runLockApi(
+          () => _host.configWifiPowerSavingTimes(
+              weekDays, startTime, endTime, lockData),
+          timeout: timeout,
+          method: 'configWifiPowerSavingTimes');
+
+  Future<List<pigeon.TTWifiPowerSavingTimeModel>> getWifiPowerSavingTimes(
+          String lockData,
+          {Duration? timeout}) =>
+      runLockApi(() => _host.getWifiPowerSavingTimes(lockData),
+          timeout: timeout, method: 'getWifiPowerSavingTimes');
+
+  Future<void> clearWifiPowerSavingTimes(String lockData,
+          {Duration? timeout}) =>
+      runLockApi(() => _host.clearWifiPowerSavingTimes(lockData),
+          timeout: timeout, method: 'clearWifiPowerSavingTimes');
+
   Future<void> setSoundVolume(pigeon.TTSoundVolumeType type, String lockData,
           {Duration? timeout}) =>
       runLockApi(() => _host.setSoundVolume(type, lockData),

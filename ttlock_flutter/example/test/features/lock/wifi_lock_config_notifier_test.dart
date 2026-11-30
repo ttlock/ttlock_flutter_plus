@@ -51,7 +51,6 @@ class _FakeLockDomain extends LockDomain {
     String? defaultGateway,
     String? preferredDns,
     String? alternateDns,
-    bool? powerSavingModeOn,
   }) {
     configureCalls++;
     capturedWifiName = wifiName;
@@ -116,13 +115,12 @@ void main() {
   setUp(installApi);
   tearDown(resetTtLockTestHooks);
 
-  test('build 载入云端已配置信息（SSID / MAC / 在线 / 省电模式）', () async {
+  test('build 载入云端已配置信息（SSID / MAC / 在线）', () async {
     final domain = _FakeLockDomain(
       wifiInfo: const WifiLockEntity(
         networkName: 'Office',
         wifiMac: '11:22:33:44:55:66',
         isOnline: true,
-        powerSavingMode: 1,
       ),
     );
     final container = ProviderContainer(
@@ -135,7 +133,6 @@ void main() {
     expect(state.configuredSsid, 'Office');
     expect(state.configuredWifiMac, '11:22:33:44:55:66');
     expect(state.configuredOnline, isTrue);
-    expect(state.configuredPowerSavingMode, 1);
     expect(state.hasExistingWifi, isTrue);
   });
 
@@ -190,41 +187,7 @@ void main() {
     expect(state.supportsStaticIp, isFalse);
   });
 
-  test(
-    'hideWifiCatOneSleepModeSetting=false → supportsPowerSaving 为 true',
-    () async {
-      installApi(
-        supports: (f) => f != TTLockFunction.hideWifiCatOneSleepModeSetting,
-      );
-      final domain = _FakeLockDomain();
-      final container = ProviderContainer(
-        overrides: [lockDomainProvider.overrideWith(() => domain)],
-      );
-      disposeContainer(container);
-
-      final (_, state) = await readReady(container, _lock);
-
-      expect(state.supportsPowerSaving, isTrue);
-    },
-  );
-
-  test(
-    'hideWifiCatOneSleepModeSetting=true → supportsPowerSaving 为 false',
-    () async {
-      installApi(supports: (_) => true);
-      final domain = _FakeLockDomain();
-      final container = ProviderContainer(
-        overrides: [lockDomainProvider.overrideWith(() => domain)],
-      );
-      disposeContainer(container);
-
-      final (_, state) = await readReady(container, _lock);
-
-      expect(state.supportsPowerSaving, isFalse);
-    },
-  );
-
-  test('lockData 为空 → supportsStaticIp / supportsPowerSaving 为 false', () async {
+  test('lockData 为空 → supportsStaticIp 为 false', () async {
     final domain = _FakeLockDomain();
     final container = ProviderContainer(
       overrides: [lockDomainProvider.overrideWith(() => domain)],
@@ -235,7 +198,6 @@ void main() {
     final (_, state) = await readReady(container, emptyLock);
 
     expect(state.supportsStaticIp, isFalse);
-    expect(state.supportsPowerSaving, isFalse);
   });
 
   test('getWifiInfo 失败 → loadError 落库，configuredSsid 保持空串', () async {

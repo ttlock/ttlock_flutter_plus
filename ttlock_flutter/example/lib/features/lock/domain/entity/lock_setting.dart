@@ -76,6 +76,17 @@ abstract class WorkingModeCyclicConfigEntity
   }) = _WorkingModeCyclicConfigEntity;
 }
 
+/// 设置页时间段入口返回的 WiFi 省电配置。
+class WifiPowerSavingConfigEntity {
+  const WifiPowerSavingConfigEntity({
+    required this.on,
+    this.slots = const [],
+  });
+
+  final bool on;
+  final List<WorkingModeCyclicConfigEntity> slots;
+}
+
 @freezed
 abstract class WorkingModeEntity with _$WorkingModeEntity {
   const factory WorkingModeEntity({

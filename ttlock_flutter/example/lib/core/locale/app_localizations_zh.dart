@@ -1845,6 +1845,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get powerSavingMode => '省电模式';
 
   @override
+  String get wifiPowerSavingSlot => '省电时段';
+
+  @override
+  String get wifiPowerSavingAddSlot => '添加时段';
+
+  @override
+  String get wifiPowerSavingNeedSlots => '请至少添加一个省电时段';
+
+  @override
   String get advancedSettings => '高级设置';
 
   @override

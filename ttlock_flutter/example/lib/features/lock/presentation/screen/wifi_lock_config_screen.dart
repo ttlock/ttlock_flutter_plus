@@ -35,9 +35,7 @@ class WifiLockConfigScreen extends HookConsumerWidget {
       canPop: allowPop.value,
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) return;
-        final hasExisting =
-            stateAsync.value?.hasExistingWifi ?? false;
-        if (hasExisting && context.canPop()) {
+        if (context.canPop()) {
           allowPop.value = true;
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (context.mounted) context.pop();
@@ -111,17 +109,6 @@ class _WifiLockConfigBody extends HookConsumerWidget {
             (state.configuredPreferredDns.isNotEmpty ||
                 state.configuredAlternateDns.isNotEmpty));
 
-    /// 省电模式：null = 用户未改动，展示云端值。
-    final powerSavingOverride = useState<bool?>(null);
-    final configuredPowerSaving = state.configuredPowerSavingMode == 1;
-    final powerSavingEnabled =
-        powerSavingOverride.value ?? configuredPowerSaving;
-    final powerSavingModeOn =
-        powerSavingOverride.value != null &&
-            powerSavingOverride.value != configuredPowerSaving
-        ? powerSavingOverride.value
-        : null;
-
     /// 本次会话刚提交成功：云端 MAC / 在线状态尚未回读，徽标不可信。
     final justProvisioned = useState(false);
 
@@ -193,7 +180,6 @@ class _WifiLockConfigBody extends HookConsumerWidget {
         }
       }
 
-      final hadExistingWifi = state.hasExistingWifi;
       final ok = await notifier.submit(
         lock: lockEntity,
         wifiPassword: state.needsPassword ? passwordController.text : '',
@@ -202,7 +188,6 @@ class _WifiLockConfigBody extends HookConsumerWidget {
         defaultGateway: trimmedOrNull(defaultGatewayController, useStaticIp),
         preferredDns: trimmedOrNull(preferredDnsController, useCustomDns),
         alternateDns: trimmedOrNull(alternateDnsController, useCustomDns),
-        powerSavingModeOn: powerSavingModeOn,
       );
       if (!context.mounted) return;
 
@@ -218,9 +203,14 @@ class _WifiLockConfigBody extends HookConsumerWidget {
 
       justProvisioned.value = true;
       showMessage(l10n.wifiConfigSuccess);
-      if (hadExistingWifi && context.canPop()) {
-        context.pop();
-      } else {
+      // 与返回键一致：有栈则 pop（添加锁页会继续收尾；设置页回到设置）；
+      // 无栈才 go 详情。勿因「首次配网」go 详情，否则会冲掉首页栈。
+      final router = GoRouter.maybeOf(context);
+      if (router != null && router.canPop()) {
+        router.pop();
+      } else if (Navigator.of(context).canPop()) {
+        Navigator.of(context).pop();
+      } else if (router != null) {
         LockDetailRoute(lockId: lockId, $extra: lockEntity).go(context);
       }
     }
@@ -398,17 +388,8 @@ class _WifiLockConfigBody extends HookConsumerWidget {
                         ),
                       ),
                     ),
-                  // 省电：hideWifiCatOneSleepModeSetting 未置位才展示。
-                  if (state.supportsPowerSaving) ...[
-                    const Divider(height: 1),
-                    SwitchListTile(
-                      key: const Key('wifi_config_power_saving'),
-                      title: Text(l10n.powerSavingMode),
-                      value: powerSavingEnabled,
-                      onChanged: (value) => powerSavingOverride.value = value,
-                    ),
-                  ],
                   // 静态 IP / DNS 同属 configIP；能力位不支持时整块隐藏。
+                  // 省电模式仅在锁设置页（含特征值 83 时间段）。
                   if (state.supportsStaticIp) ...[
                     const Divider(height: 1),
                     ListTile(

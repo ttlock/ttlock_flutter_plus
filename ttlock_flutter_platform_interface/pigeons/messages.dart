@@ -300,6 +300,22 @@ class TTWifiInfoModel {
   });
 }
 
+/// WiFi 省电时间段。
+///
+/// [weekDay] 1=周一 … 7=周日。
+/// [startTime]、[endTime] 自 0 点起的分钟数；全天用 0,0。
+class TTWifiPowerSavingTimeModel {
+  final int weekDay;
+  final int startTime;
+  final int endTime;
+
+  TTWifiPowerSavingTimeModel({
+    required this.weekDay,
+    required this.startTime,
+    required this.endTime,
+  });
+}
+
 /// 摄像头锁 WiFi 配置结果。
 class CameraLockWifiResult {
   /// 序列号。
@@ -1439,15 +1455,15 @@ enum TTLiftWorkActivateType {
   specificFloors,
 }
 
-/// 省电模式工作类型。
+/// 取电开关工作类型。
 enum TTPowerSaverWorkType {
-  /// 全部卡。
+  /// 任意卡取电。
   allCards,
 
-  /// 酒店卡。
+  /// 本酒店卡取电。
   hotelCard,
 
-  /// 房卡。
+  /// 房卡取电。
   roomCard,
 }
 
@@ -1942,7 +1958,7 @@ enum TTLockFunction {
   /// id: 95 — 清空密码与动态密码设置。
   clearPasscodeAndDynamicPasscodeSetting,
 
-  /// id: 96 — 省电模式支持 WiFi。
+  /// id: 96 — 取电开关支持 WiFi。
   powerSaverSupportWifi,
 
   /// id: 97 — 蓝牙广播设置。
@@ -2215,10 +2231,9 @@ enum TTPalmVeinErrorCode {
 
 // -----------------------------
 // Upgrade (DFU)
-// 枚举值顺序即 ordinal，禁止在中间插值。
 // -----------------------------
 
-/// 升级进度状态。按名称映射，禁止用 iOS `UpgradeOpration` raw 值当下标。
+/// 升级进度状态。
 enum TTUpgradeStatus {
   /// 准备中。
   preparing,
@@ -2230,7 +2245,7 @@ enum TTUpgradeStatus {
   recovering,
 }
 
-/// 升级流阶段。`success` 对应完成，不是 [TTUpgradeStatus]。
+/// 升级流阶段。
 enum TTUpgradePhase {
   /// 进度更新，见 [TTUpgradeEvent.status] / [TTUpgradeEvent.progress]。
   progress,
@@ -2248,9 +2263,9 @@ enum TTDfuType {
   bluetooth,
 }
 
-/// 升级错误码。`success` 仅为占位，对齐旧 ordinal，业务失败不用。
+/// 升级错误码。
 enum TTLockUpgradeError {
-  /// 占位成功，业务失败不用。
+  /// 成功，仅用于占位。
   success,
 
   /// 外设蓝牙关闭。
@@ -2322,7 +2337,7 @@ class TTUpgradeLockParam {
 
   /// 锁蓝牙 MAC 地址。
   ///
-  /// Android 网络 DFU 与成功后刷新 `lockData` 需要；iOS / OHOS 原生网络 DFU 不使用。
+  /// Android 网络 DFU 与成功后刷新 `lockData` 需要。
   final String lockMac;
 
   TTUpgradeLockParam({
@@ -2338,7 +2353,7 @@ class TTUpgradeLockParam {
 class TTUpgradeLockByPackageParam {
   /// 锁蓝牙 MAC 地址。
   ///
-  /// Android 成功后刷新 `lockData` 需要；iOS / OHOS 包升级入口不使用。
+  /// Android 成功后刷新 `lockData` 需要。
   final String lockMac;
 
   /// 锁凭证。
@@ -3159,14 +3174,14 @@ abstract class TTLockHostApi {
   @async
   void setLiftWorkMode(TTLiftWorkActivateType type, String lockData);
 
-  /// 设置省电工作模式。
+  /// 设置取电开关工作模式。
   ///
-  /// [type] 省电工作模式类型。
+  /// [type] 取电开关工作模式类型。
   /// [lockData] 锁凭证。
   @async
   void setPowerSaverWorkMode(TTPowerSaverWorkType type, String lockData);
 
-  /// 设置省电可控锁。
+  /// 设置取电开关可控锁。
   ///
   /// [lockMac] 可控锁 MAC 地址。
   /// [lockData] 锁凭证。
@@ -3245,6 +3260,39 @@ abstract class TTLockHostApi {
   /// [lockData] 锁凭证。
   @async
   CameraLockWifiResult configCameraLockWifi(String wifiName, String wifiPassword, String lockData);
+
+  /// 配置 WiFi 省电时间段。
+  ///
+  /// 需要能力位 [TTLockFunction.wifiPowerSavingTime]（特征值 83）。
+  /// 设置成功后业务侧视为省电开启；关闭仍用 [setLockConfig] + [TTLockConfig.wifiLockPowerSavingMode]。
+  ///
+  /// [weekDays] 星期列表，1=周一 … 7=周日。
+  /// [startTime]、[endTime] 自 0 点起的分钟数；全天用 0,0。
+  /// [lockData] 锁凭证。
+  @async
+  void configWifiPowerSavingTimes(
+    List<int> weekDays,
+    int startTime,
+    int endTime,
+    String lockData,
+  );
+
+  /// 获取 WiFi 省电时间段列表。
+  ///
+  /// 需要能力位 [TTLockFunction.wifiPowerSavingTime]（特征值 83）。
+  ///
+  /// [lockData] 锁凭证。
+  @async
+  List<TTWifiPowerSavingTimeModel> getWifiPowerSavingTimes(String lockData);
+
+  /// 清除全部 WiFi 省电时间段。
+  ///
+  /// 需要能力位 [TTLockFunction.wifiPowerSavingTime]（特征值 83）。
+  /// 不会自动关闭省电开关；关闭仍用 [setLockConfig] + [TTLockConfig.wifiLockPowerSavingMode]。
+  ///
+  /// [lockData] 锁凭证。
+  @async
+  void clearWifiPowerSavingTimes(String lockData);
 
   /// 设置音量。
   ///

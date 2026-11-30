@@ -17,10 +17,6 @@ abstract class WifiLockConfigState with _$WifiLockConfigState {
     /// 是否支持 configIP（`TTLockFunction.wifiLockStaticIP`）；决定高级设置中静态 IP / DNS UI。
     @Default(false) bool supportsStaticIp,
 
-    /// 是否展示省电模式：`hideWifiCatOneSleepModeSetting` **未置位**时展示
-    /// （与设置页 WiFi 省电开关同一能力位、同一反向语义）。
-    @Default(false) bool supportsPowerSaving,
-
     /// 云端记载的当前已配 SSID（`WifiLockEntity.networkName`）；空串表示从未配过。
     @Default('') String configuredSsid,
 
@@ -29,10 +25,6 @@ abstract class WifiLockConfigState with _$WifiLockConfigState {
 
     /// 云端记载的在线状态（只读摘要行用）。
     @Default(false) bool configuredOnline,
-
-    /// 云端记载的省电模式：0=未知、1=开启、2=关闭
-    /// （与 `setWifiPowerSaving(on: ...)` 的写入约定一致）。
-    @Default(0) int configuredPowerSavingMode,
 
     /// 云端记载的静态 IP 配置（空串 = 未配置）。表单据此回显，
     /// 避免每次保存都把静态锁误写成 DHCP（`useStaticIp=false`）。

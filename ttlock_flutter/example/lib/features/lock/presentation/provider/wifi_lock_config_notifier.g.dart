@@ -62,7 +62,7 @@ final class WifiLockConfigNotifierProvider
 }
 
 String _$wifiLockConfigNotifierHash() =>
-    r'3558f1de48872155c29daa9e3b7bfde8252d8f5a';
+    r'8bd36e978a2261a9fa7070ff0fc0f91ec86ac888';
 
 /// 锁网络配置页：载入云端已配置信息、探测静态 IP 能力、扫描周边 WiFi、提交配网。
 ///

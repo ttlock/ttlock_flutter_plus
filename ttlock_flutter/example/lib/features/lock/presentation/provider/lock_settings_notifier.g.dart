@@ -63,7 +63,7 @@ final class LockSettingsNotifierProvider
 }
 
 String _$lockSettingsNotifierHash() =>
-    r'890481ddcb8ad4a25564251aee977e1f5f35ff36';
+    r'3729b76bc1dfaea360814f3830c6ccd6c312b8ac';
 
 /// 设置页能力探测 + 全部 domain 写操作。
 ///

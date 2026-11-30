@@ -114,6 +114,7 @@ import 'package:ttlock_flutter_demo/features/lock/presentation/screen/lock_detai
 import 'package:ttlock_flutter_demo/features/lock/presentation/screen/lock_nb_register_sheet.dart';
 import 'package:ttlock_flutter_demo/features/lock/presentation/screen/lock_open_direction_sheet.dart';
 import 'package:ttlock_flutter_demo/features/lock/presentation/screen/lock_passage_mode_screen.dart';
+import 'package:ttlock_flutter_demo/features/lock/presentation/screen/lock_wifi_power_saving_screen.dart';
 import 'package:ttlock_flutter_demo/features/lock/presentation/screen/lock_working_mode_screen.dart';
 import 'package:ttlock_flutter_demo/features/lock/presentation/screen/lock_unauthorized_alert_screen.dart';
 import 'package:ttlock_flutter_demo/features/lock/presentation/screen/lock_records_screen.dart';
@@ -226,6 +227,7 @@ abstract final class RoutePaths {
   static const lockAdminPasscode = '/lock/:lockId/admin-passcode';
   static const lockOpenDirection = '/lock/open-direction';
   static const lockPassageMode = '/lock/passage-mode';
+  static const lockWifiPowerSaving = '/lock/wifi-power-saving';
   static const lockWorkingMode = '/lock/working-mode';
   static const lockUnauthorizedAttempt = '/lock/unauthorized-attempt';
   static const lockNbRegister = '/lock/nb-register';
@@ -674,6 +676,16 @@ class LockPassageModeSheetRoute extends GoRouteData
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       withRouteBackGuard(LockPassageModeScreen(lock: $extra));
+}
+
+@TypedGoRoute<LockWifiPowerSavingRoute>(path: RoutePaths.lockWifiPowerSaving)
+class LockWifiPowerSavingRoute extends GoRouteData
+    with $LockWifiPowerSavingRoute {
+  const LockWifiPowerSavingRoute({required this.$extra});
+  final LockEntity $extra;
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      withRouteBackGuard(LockWifiPowerSavingScreen(lock: $extra));
 }
 
 @TypedGoRoute<LockWorkingModeSheetRoute>(path: RoutePaths.lockWorkingMode)

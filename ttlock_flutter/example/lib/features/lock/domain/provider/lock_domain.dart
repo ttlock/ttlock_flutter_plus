@@ -719,17 +719,52 @@ class LockDomain extends _$LockDomain {
   }, ExceptionUtils.extractAppException);
 
   /// WiFi 省电：强制近场轨。禁止 gatewayWifi，即使 hasGateway。
+  ///
+  /// [slots] 非 null 且 [on]=true：按特征值 83 路径（clear → 逐段 config）；
+  /// 否则走 [TTLockConfig.wifiLockPowerSavingMode] 开关。
+  /// 关闭一律走 setLockConfig(false)，忽略 [slots]。
   TaskEither<AppException, Unit> setWifiPowerSaving(
     LockEntity lock, {
     required bool on,
+    List<WorkingModeCyclicConfigEntity>? slots,
   }) => TaskEither.tryCatch(() async {
-    await runBle(
-      () => TTLock.lock.setLockConfig(
-        TTLockConfig.wifiLockPowerSavingMode,
-        on,
-        lock.lockData,
-      ),
-    );
+    final ld = lock.lockData;
+    if (!on) {
+      await runBle(
+        () => TTLock.lock.setLockConfig(
+          TTLockConfig.wifiLockPowerSavingMode,
+          false,
+          ld,
+        ),
+      );
+    } else if (slots != null) {
+      if (slots.isEmpty) {
+        throw AppException.unknown(message: 'power saving slots empty');
+      }
+      await runBle(() => TTLock.lock.clearWifiPowerSavingTimes(ld));
+      for (final slot in slots) {
+        final weekDays = slot.weekDays.isEmpty
+            ? const <int>[1, 2, 3, 4, 5, 6, 7]
+            : slot.weekDays;
+        final allDay = slot.isAllDay == 1;
+        await runBle(
+          () => TTLock.lock.configWifiPowerSavingTimes(
+            weekDays,
+            allDay ? 0 : slot.startTime,
+            allDay ? 0 : slot.endTime,
+            ld,
+          ),
+        );
+      }
+    } else {
+      await runBle(
+        () => TTLock.lock.setLockConfig(
+          TTLockConfig.wifiLockPowerSavingMode,
+          true,
+          ld,
+        ),
+      );
+    }
     return _runOrThrow(
       _repo.updateSetting(
         lock.lockId,
@@ -740,6 +775,34 @@ class LockDomain extends _$LockDomain {
         ),
       ),
     );
+  }, ExceptionUtils.extractAppException);
+
+  /// 读取锁上 WiFi 省电时间段，并按 (start,end) 聚合成 [WorkingModeCyclicConfigEntity]。
+  TaskEither<AppException, List<WorkingModeCyclicConfigEntity>>
+      getWifiPowerSavingTimes(LockEntity lock) => TaskEither.tryCatch(() async {
+    final raw = await runBle(
+      () => TTLock.lock.getWifiPowerSavingTimes(lock.lockData),
+    );
+    final grouped = <String, WorkingModeCyclicConfigEntity>{};
+    for (final item in raw) {
+      final start = item.startTime;
+      final end = item.endTime;
+      final allDay = start == 0 && end == 0 ? 1 : 2;
+      final key = '$start-$end';
+      final existing = grouped[key];
+      if (existing == null) {
+        grouped[key] = WorkingModeCyclicConfigEntity(
+          isAllDay: allDay,
+          startTime: start,
+          endTime: end,
+          weekDays: [item.weekDay],
+        );
+      } else {
+        final days = [...existing.weekDays, item.weekDay]..sort();
+        grouped[key] = existing.copyWith(weekDays: days);
+      }
+    }
+    return grouped.values.toList();
   }, ExceptionUtils.extractAppException);
 
   /// 门未关报警秒数：标准设置轨。type=11；0=关。
@@ -1111,11 +1174,12 @@ class LockDomain extends _$LockDomain {
   TaskEither<AppException, WifiLockEntity> getWifiInfo(int lockId) =>
       _wifiRepo.detail(lockId);
 
-  /// WiFi 锁配网：下发 SSID/密码与站点服务器端点，可选静态 IP/DNS 与省电模式，
+  /// WiFi 锁配网：下发 SSID/密码与站点服务器端点，可选静态 IP/DNS，
   /// 最后把网络信息同步到云端（`/v3/wifiLock/updateNetwork`）。
   ///
   /// 服务器地址/端口由站点表内部注入，**不对外暴露**。
   /// 任一步 BLE 失败 → 整体 Left（不回滚已写入设备的部分）。
+  /// 省电模式改在锁设置页单独配置，本方法不再下发。
   TaskEither<AppException, Unit> configureWifiNetwork({
     required LockEntity lock,
     required String wifiName,
@@ -1125,7 +1189,6 @@ class LockDomain extends _$LockDomain {
     String? defaultGateway,
     String? preferredDns,
     String? alternateDns,
-    bool? powerSavingModeOn,
   }) => TaskEither.tryCatch(() async {
     final ld = lock.lockData;
     final ep = await _runOrThrow(
@@ -1164,16 +1227,6 @@ class LockDomain extends _$LockDomain {
             preferredDns: preferredDns,
             alternateDns: alternateDns,
           ),
-          ld,
-        ),
-      );
-    }
-
-    if (powerSavingModeOn != null) {
-      await runBle(
-        () => TTLock.lock.setLockConfig(
-          TTLockConfig.wifiLockPowerSavingMode,
-          powerSavingModeOn,
           ld,
         ),
       );

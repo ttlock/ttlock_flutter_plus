@@ -1156,6 +1156,73 @@ void main() {
   });
 
   test(
+    'setWifiPowerSaving：slots 非空 → clear + configTimes，不调 setLockConfig(true)',
+    () async {
+      when(
+        () => ttlock.clearWifiPowerSavingTimes(any()),
+      ).thenAnswer((_) async {});
+      when(
+        () => ttlock.configWifiPowerSavingTimes(any(), any(), any(), any()),
+      ).thenAnswer((_) async {});
+      when(
+        () => repo.updateSetting(1, any()),
+      ).thenAnswer((_) => TaskEither.right(unit));
+      final domain = container.read(lockDomainProvider.notifier);
+      final r = await domain
+          .setWifiPowerSaving(
+            lock(),
+            on: true,
+            slots: const [
+              WorkingModeCyclicConfigEntity(
+                isAllDay: 2,
+                startTime: 60,
+                endTime: 120,
+                weekDays: [1, 2],
+              ),
+            ],
+          )
+          .run();
+      expect(r.isRight(), isTrue);
+      verify(() => ttlock.clearWifiPowerSavingTimes('ld')).called(1);
+      verify(
+        () => ttlock.configWifiPowerSavingTimes([1, 2], 60, 120, 'ld'),
+      ).called(1);
+      verifyNever(
+        () => ttlock.setLockConfig(
+          TTLockConfig.wifiLockPowerSavingMode,
+          true,
+          any(),
+        ),
+      );
+      final setting =
+          verify(() => repo.updateSetting(1, captureAny())).captured.single
+              as LockSettingUpdate;
+      expect(setting.type, 10);
+      expect(setting.value, 1);
+    },
+  );
+
+  test('getWifiPowerSavingTimes：按 start/end 聚合 weekDays', () async {
+    when(() => ttlock.getWifiPowerSavingTimes(any())).thenAnswer(
+      (_) async => [
+        TTWifiPowerSavingTimeModel(weekDay: 1, startTime: 60, endTime: 120),
+        TTWifiPowerSavingTimeModel(weekDay: 2, startTime: 60, endTime: 120),
+        TTWifiPowerSavingTimeModel(weekDay: 3, startTime: 0, endTime: 0),
+      ],
+    );
+    final domain = container.read(lockDomainProvider.notifier);
+    final r = await domain.getWifiPowerSavingTimes(lock()).run();
+    expect(r.isRight(), isTrue);
+    final slots = r.getOrElse((_) => const []);
+    expect(slots, hasLength(2));
+    final timed = slots.firstWhere((s) => s.startTime == 60);
+    expect(timed.weekDays, [1, 2]);
+    expect(timed.isAllDay, 2);
+    final allDay = slots.firstWhere((s) => s.isAllDay == 1);
+    expect(allDay.weekDays, [3]);
+  });
+
+  test(
     'setDoorNotClosedAlert：无网关 → BLE setDoorSensorAlertTime + updateSetting(type=11) bleSynced',
     () async {
       when(
@@ -1646,7 +1713,7 @@ void main() {
   );
 
   test(
-    'configureWifiNetwork：powerSavingModeOn 为 null → 不调用 setLockConfig',
+    'configureWifiNetwork：不再下发省电模式（入口已迁至锁设置）',
     () async {
       final l = lock();
       stubConfigureWifi(l);
@@ -1666,38 +1733,6 @@ void main() {
           any(),
         ),
       );
-    },
-  );
-
-  test(
-    'configureWifiNetwork：powerSavingModeOn 为 true → setLockConfig(config, true, lockData)',
-    () async {
-      final l = lock();
-      stubConfigureWifi(l);
-      when(
-        () => ttlock.setLockConfig(
-          TTLockConfig.wifiLockPowerSavingMode,
-          true,
-          l.lockData,
-        ),
-      ).thenAnswer((_) async {});
-      final domain = container.read(lockDomainProvider.notifier);
-      await domain
-          .configureWifiNetwork(
-            lock: l,
-            wifiName: 'Office',
-            wifiPassword: 'pw123456',
-            powerSavingModeOn: true,
-          )
-          .run();
-
-      verify(
-        () => ttlock.setLockConfig(
-          TTLockConfig.wifiLockPowerSavingMode,
-          true,
-          l.lockData,
-        ),
-      ).called(1);
     },
   );
 

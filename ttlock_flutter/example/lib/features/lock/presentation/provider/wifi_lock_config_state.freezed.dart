@@ -15,14 +15,10 @@ T _$identity<T>(T value) => value;
 mixin _$WifiLockConfigState {
 
  List<WifiNetwork> get networks; bool get isScanning; bool get submitting; String? get selectedSsid;/// 是否支持 configIP（`TTLockFunction.wifiLockStaticIP`）；决定高级设置中静态 IP / DNS UI。
- bool get supportsStaticIp;/// 是否展示省电模式：`hideWifiCatOneSleepModeSetting` **未置位**时展示
-/// （与设置页 WiFi 省电开关同一能力位、同一反向语义）。
- bool get supportsPowerSaving;/// 云端记载的当前已配 SSID（`WifiLockEntity.networkName`）；空串表示从未配过。
+ bool get supportsStaticIp;/// 云端记载的当前已配 SSID（`WifiLockEntity.networkName`）；空串表示从未配过。
  String get configuredSsid;/// 云端记载的 WiFi MAC（只读摘要行用）。
  String get configuredWifiMac;/// 云端记载的在线状态（只读摘要行用）。
- bool get configuredOnline;/// 云端记载的省电模式：0=未知、1=开启、2=关闭
-/// （与 `setWifiPowerSaving(on: ...)` 的写入约定一致）。
- int get configuredPowerSavingMode;/// 云端记载的静态 IP 配置（空串 = 未配置）。表单据此回显，
+ bool get configuredOnline;/// 云端记载的静态 IP 配置（空串 = 未配置）。表单据此回显，
 /// 避免每次保存都把静态锁误写成 DHCP（`useStaticIp=false`）。
  String get configuredIp; String get configuredSubnetMask; String get configuredDefaultGateway;/// 云端记载的首选 / 备用 DNS（空串 = 未配置）。
  String get configuredPreferredDns; String get configuredAlternateDns;/// 云端信息载入失败（区别于提交/扫描失败，页面单独以常驻横幅展示）。
@@ -37,16 +33,16 @@ $WifiLockConfigStateCopyWith<WifiLockConfigState> get copyWith => _$WifiLockConf
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WifiLockConfigState&&const DeepCollectionEquality().equals(other.networks, networks)&&(identical(other.isScanning, isScanning) || other.isScanning == isScanning)&&(identical(other.submitting, submitting) || other.submitting == submitting)&&(identical(other.selectedSsid, selectedSsid) || other.selectedSsid == selectedSsid)&&(identical(other.supportsStaticIp, supportsStaticIp) || other.supportsStaticIp == supportsStaticIp)&&(identical(other.supportsPowerSaving, supportsPowerSaving) || other.supportsPowerSaving == supportsPowerSaving)&&(identical(other.configuredSsid, configuredSsid) || other.configuredSsid == configuredSsid)&&(identical(other.configuredWifiMac, configuredWifiMac) || other.configuredWifiMac == configuredWifiMac)&&(identical(other.configuredOnline, configuredOnline) || other.configuredOnline == configuredOnline)&&(identical(other.configuredPowerSavingMode, configuredPowerSavingMode) || other.configuredPowerSavingMode == configuredPowerSavingMode)&&(identical(other.configuredIp, configuredIp) || other.configuredIp == configuredIp)&&(identical(other.configuredSubnetMask, configuredSubnetMask) || other.configuredSubnetMask == configuredSubnetMask)&&(identical(other.configuredDefaultGateway, configuredDefaultGateway) || other.configuredDefaultGateway == configuredDefaultGateway)&&(identical(other.configuredPreferredDns, configuredPreferredDns) || other.configuredPreferredDns == configuredPreferredDns)&&(identical(other.configuredAlternateDns, configuredAlternateDns) || other.configuredAlternateDns == configuredAlternateDns)&&(identical(other.loadError, loadError) || other.loadError == loadError)&&(identical(other.error, error) || other.error == error));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WifiLockConfigState&&const DeepCollectionEquality().equals(other.networks, networks)&&(identical(other.isScanning, isScanning) || other.isScanning == isScanning)&&(identical(other.submitting, submitting) || other.submitting == submitting)&&(identical(other.selectedSsid, selectedSsid) || other.selectedSsid == selectedSsid)&&(identical(other.supportsStaticIp, supportsStaticIp) || other.supportsStaticIp == supportsStaticIp)&&(identical(other.configuredSsid, configuredSsid) || other.configuredSsid == configuredSsid)&&(identical(other.configuredWifiMac, configuredWifiMac) || other.configuredWifiMac == configuredWifiMac)&&(identical(other.configuredOnline, configuredOnline) || other.configuredOnline == configuredOnline)&&(identical(other.configuredIp, configuredIp) || other.configuredIp == configuredIp)&&(identical(other.configuredSubnetMask, configuredSubnetMask) || other.configuredSubnetMask == configuredSubnetMask)&&(identical(other.configuredDefaultGateway, configuredDefaultGateway) || other.configuredDefaultGateway == configuredDefaultGateway)&&(identical(other.configuredPreferredDns, configuredPreferredDns) || other.configuredPreferredDns == configuredPreferredDns)&&(identical(other.configuredAlternateDns, configuredAlternateDns) || other.configuredAlternateDns == configuredAlternateDns)&&(identical(other.loadError, loadError) || other.loadError == loadError)&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(networks),isScanning,submitting,selectedSsid,supportsStaticIp,supportsPowerSaving,configuredSsid,configuredWifiMac,configuredOnline,configuredPowerSavingMode,configuredIp,configuredSubnetMask,configuredDefaultGateway,configuredPreferredDns,configuredAlternateDns,loadError,error);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(networks),isScanning,submitting,selectedSsid,supportsStaticIp,configuredSsid,configuredWifiMac,configuredOnline,configuredIp,configuredSubnetMask,configuredDefaultGateway,configuredPreferredDns,configuredAlternateDns,loadError,error);
 
 @override
 String toString() {
-  return 'WifiLockConfigState(networks: $networks, isScanning: $isScanning, submitting: $submitting, selectedSsid: $selectedSsid, supportsStaticIp: $supportsStaticIp, supportsPowerSaving: $supportsPowerSaving, configuredSsid: $configuredSsid, configuredWifiMac: $configuredWifiMac, configuredOnline: $configuredOnline, configuredPowerSavingMode: $configuredPowerSavingMode, configuredIp: $configuredIp, configuredSubnetMask: $configuredSubnetMask, configuredDefaultGateway: $configuredDefaultGateway, configuredPreferredDns: $configuredPreferredDns, configuredAlternateDns: $configuredAlternateDns, loadError: $loadError, error: $error)';
+  return 'WifiLockConfigState(networks: $networks, isScanning: $isScanning, submitting: $submitting, selectedSsid: $selectedSsid, supportsStaticIp: $supportsStaticIp, configuredSsid: $configuredSsid, configuredWifiMac: $configuredWifiMac, configuredOnline: $configuredOnline, configuredIp: $configuredIp, configuredSubnetMask: $configuredSubnetMask, configuredDefaultGateway: $configuredDefaultGateway, configuredPreferredDns: $configuredPreferredDns, configuredAlternateDns: $configuredAlternateDns, loadError: $loadError, error: $error)';
 }
 
 
@@ -57,7 +53,7 @@ abstract mixin class $WifiLockConfigStateCopyWith<$Res>  {
   factory $WifiLockConfigStateCopyWith(WifiLockConfigState value, $Res Function(WifiLockConfigState) _then) = _$WifiLockConfigStateCopyWithImpl;
 @useResult
 $Res call({
- List<WifiNetwork> networks, bool isScanning, bool submitting, String? selectedSsid, bool supportsStaticIp, bool supportsPowerSaving, String configuredSsid, String configuredWifiMac, bool configuredOnline, int configuredPowerSavingMode, String configuredIp, String configuredSubnetMask, String configuredDefaultGateway, String configuredPreferredDns, String configuredAlternateDns, AppException? loadError, AppException? error
+ List<WifiNetwork> networks, bool isScanning, bool submitting, String? selectedSsid, bool supportsStaticIp, String configuredSsid, String configuredWifiMac, bool configuredOnline, String configuredIp, String configuredSubnetMask, String configuredDefaultGateway, String configuredPreferredDns, String configuredAlternateDns, AppException? loadError, AppException? error
 });
 
 
@@ -74,19 +70,17 @@ class _$WifiLockConfigStateCopyWithImpl<$Res>
 
 /// Create a copy of WifiLockConfigState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? networks = null,Object? isScanning = null,Object? submitting = null,Object? selectedSsid = freezed,Object? supportsStaticIp = null,Object? supportsPowerSaving = null,Object? configuredSsid = null,Object? configuredWifiMac = null,Object? configuredOnline = null,Object? configuredPowerSavingMode = null,Object? configuredIp = null,Object? configuredSubnetMask = null,Object? configuredDefaultGateway = null,Object? configuredPreferredDns = null,Object? configuredAlternateDns = null,Object? loadError = freezed,Object? error = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? networks = null,Object? isScanning = null,Object? submitting = null,Object? selectedSsid = freezed,Object? supportsStaticIp = null,Object? configuredSsid = null,Object? configuredWifiMac = null,Object? configuredOnline = null,Object? configuredIp = null,Object? configuredSubnetMask = null,Object? configuredDefaultGateway = null,Object? configuredPreferredDns = null,Object? configuredAlternateDns = null,Object? loadError = freezed,Object? error = freezed,}) {
   return _then(_self.copyWith(
 networks: null == networks ? _self.networks : networks // ignore: cast_nullable_to_non_nullable
 as List<WifiNetwork>,isScanning: null == isScanning ? _self.isScanning : isScanning // ignore: cast_nullable_to_non_nullable
 as bool,submitting: null == submitting ? _self.submitting : submitting // ignore: cast_nullable_to_non_nullable
 as bool,selectedSsid: freezed == selectedSsid ? _self.selectedSsid : selectedSsid // ignore: cast_nullable_to_non_nullable
 as String?,supportsStaticIp: null == supportsStaticIp ? _self.supportsStaticIp : supportsStaticIp // ignore: cast_nullable_to_non_nullable
-as bool,supportsPowerSaving: null == supportsPowerSaving ? _self.supportsPowerSaving : supportsPowerSaving // ignore: cast_nullable_to_non_nullable
 as bool,configuredSsid: null == configuredSsid ? _self.configuredSsid : configuredSsid // ignore: cast_nullable_to_non_nullable
 as String,configuredWifiMac: null == configuredWifiMac ? _self.configuredWifiMac : configuredWifiMac // ignore: cast_nullable_to_non_nullable
 as String,configuredOnline: null == configuredOnline ? _self.configuredOnline : configuredOnline // ignore: cast_nullable_to_non_nullable
-as bool,configuredPowerSavingMode: null == configuredPowerSavingMode ? _self.configuredPowerSavingMode : configuredPowerSavingMode // ignore: cast_nullable_to_non_nullable
-as int,configuredIp: null == configuredIp ? _self.configuredIp : configuredIp // ignore: cast_nullable_to_non_nullable
+as bool,configuredIp: null == configuredIp ? _self.configuredIp : configuredIp // ignore: cast_nullable_to_non_nullable
 as String,configuredSubnetMask: null == configuredSubnetMask ? _self.configuredSubnetMask : configuredSubnetMask // ignore: cast_nullable_to_non_nullable
 as String,configuredDefaultGateway: null == configuredDefaultGateway ? _self.configuredDefaultGateway : configuredDefaultGateway // ignore: cast_nullable_to_non_nullable
 as String,configuredPreferredDns: null == configuredPreferredDns ? _self.configuredPreferredDns : configuredPreferredDns // ignore: cast_nullable_to_non_nullable
@@ -202,10 +196,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<WifiNetwork> networks,  bool isScanning,  bool submitting,  String? selectedSsid,  bool supportsStaticIp,  bool supportsPowerSaving,  String configuredSsid,  String configuredWifiMac,  bool configuredOnline,  int configuredPowerSavingMode,  String configuredIp,  String configuredSubnetMask,  String configuredDefaultGateway,  String configuredPreferredDns,  String configuredAlternateDns,  AppException? loadError,  AppException? error)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<WifiNetwork> networks,  bool isScanning,  bool submitting,  String? selectedSsid,  bool supportsStaticIp,  String configuredSsid,  String configuredWifiMac,  bool configuredOnline,  String configuredIp,  String configuredSubnetMask,  String configuredDefaultGateway,  String configuredPreferredDns,  String configuredAlternateDns,  AppException? loadError,  AppException? error)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _WifiLockConfigState() when $default != null:
-return $default(_that.networks,_that.isScanning,_that.submitting,_that.selectedSsid,_that.supportsStaticIp,_that.supportsPowerSaving,_that.configuredSsid,_that.configuredWifiMac,_that.configuredOnline,_that.configuredPowerSavingMode,_that.configuredIp,_that.configuredSubnetMask,_that.configuredDefaultGateway,_that.configuredPreferredDns,_that.configuredAlternateDns,_that.loadError,_that.error);case _:
+return $default(_that.networks,_that.isScanning,_that.submitting,_that.selectedSsid,_that.supportsStaticIp,_that.configuredSsid,_that.configuredWifiMac,_that.configuredOnline,_that.configuredIp,_that.configuredSubnetMask,_that.configuredDefaultGateway,_that.configuredPreferredDns,_that.configuredAlternateDns,_that.loadError,_that.error);case _:
   return orElse();
 
 }
@@ -223,10 +217,10 @@ return $default(_that.networks,_that.isScanning,_that.submitting,_that.selectedS
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<WifiNetwork> networks,  bool isScanning,  bool submitting,  String? selectedSsid,  bool supportsStaticIp,  bool supportsPowerSaving,  String configuredSsid,  String configuredWifiMac,  bool configuredOnline,  int configuredPowerSavingMode,  String configuredIp,  String configuredSubnetMask,  String configuredDefaultGateway,  String configuredPreferredDns,  String configuredAlternateDns,  AppException? loadError,  AppException? error)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<WifiNetwork> networks,  bool isScanning,  bool submitting,  String? selectedSsid,  bool supportsStaticIp,  String configuredSsid,  String configuredWifiMac,  bool configuredOnline,  String configuredIp,  String configuredSubnetMask,  String configuredDefaultGateway,  String configuredPreferredDns,  String configuredAlternateDns,  AppException? loadError,  AppException? error)  $default,) {final _that = this;
 switch (_that) {
 case _WifiLockConfigState():
-return $default(_that.networks,_that.isScanning,_that.submitting,_that.selectedSsid,_that.supportsStaticIp,_that.supportsPowerSaving,_that.configuredSsid,_that.configuredWifiMac,_that.configuredOnline,_that.configuredPowerSavingMode,_that.configuredIp,_that.configuredSubnetMask,_that.configuredDefaultGateway,_that.configuredPreferredDns,_that.configuredAlternateDns,_that.loadError,_that.error);case _:
+return $default(_that.networks,_that.isScanning,_that.submitting,_that.selectedSsid,_that.supportsStaticIp,_that.configuredSsid,_that.configuredWifiMac,_that.configuredOnline,_that.configuredIp,_that.configuredSubnetMask,_that.configuredDefaultGateway,_that.configuredPreferredDns,_that.configuredAlternateDns,_that.loadError,_that.error);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -243,10 +237,10 @@ return $default(_that.networks,_that.isScanning,_that.submitting,_that.selectedS
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<WifiNetwork> networks,  bool isScanning,  bool submitting,  String? selectedSsid,  bool supportsStaticIp,  bool supportsPowerSaving,  String configuredSsid,  String configuredWifiMac,  bool configuredOnline,  int configuredPowerSavingMode,  String configuredIp,  String configuredSubnetMask,  String configuredDefaultGateway,  String configuredPreferredDns,  String configuredAlternateDns,  AppException? loadError,  AppException? error)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<WifiNetwork> networks,  bool isScanning,  bool submitting,  String? selectedSsid,  bool supportsStaticIp,  String configuredSsid,  String configuredWifiMac,  bool configuredOnline,  String configuredIp,  String configuredSubnetMask,  String configuredDefaultGateway,  String configuredPreferredDns,  String configuredAlternateDns,  AppException? loadError,  AppException? error)?  $default,) {final _that = this;
 switch (_that) {
 case _WifiLockConfigState() when $default != null:
-return $default(_that.networks,_that.isScanning,_that.submitting,_that.selectedSsid,_that.supportsStaticIp,_that.supportsPowerSaving,_that.configuredSsid,_that.configuredWifiMac,_that.configuredOnline,_that.configuredPowerSavingMode,_that.configuredIp,_that.configuredSubnetMask,_that.configuredDefaultGateway,_that.configuredPreferredDns,_that.configuredAlternateDns,_that.loadError,_that.error);case _:
+return $default(_that.networks,_that.isScanning,_that.submitting,_that.selectedSsid,_that.supportsStaticIp,_that.configuredSsid,_that.configuredWifiMac,_that.configuredOnline,_that.configuredIp,_that.configuredSubnetMask,_that.configuredDefaultGateway,_that.configuredPreferredDns,_that.configuredAlternateDns,_that.loadError,_that.error);case _:
   return null;
 
 }
@@ -258,7 +252,7 @@ return $default(_that.networks,_that.isScanning,_that.submitting,_that.selectedS
 
 
 class _WifiLockConfigState extends WifiLockConfigState {
-  const _WifiLockConfigState({final  List<WifiNetwork> networks = const <WifiNetwork>[], this.isScanning = false, this.submitting = false, this.selectedSsid, this.supportsStaticIp = false, this.supportsPowerSaving = false, this.configuredSsid = '', this.configuredWifiMac = '', this.configuredOnline = false, this.configuredPowerSavingMode = 0, this.configuredIp = '', this.configuredSubnetMask = '', this.configuredDefaultGateway = '', this.configuredPreferredDns = '', this.configuredAlternateDns = '', this.loadError, this.error}): _networks = networks,super._();
+  const _WifiLockConfigState({final  List<WifiNetwork> networks = const <WifiNetwork>[], this.isScanning = false, this.submitting = false, this.selectedSsid, this.supportsStaticIp = false, this.configuredSsid = '', this.configuredWifiMac = '', this.configuredOnline = false, this.configuredIp = '', this.configuredSubnetMask = '', this.configuredDefaultGateway = '', this.configuredPreferredDns = '', this.configuredAlternateDns = '', this.loadError, this.error}): _networks = networks,super._();
   
 
  final  List<WifiNetwork> _networks;
@@ -273,18 +267,12 @@ class _WifiLockConfigState extends WifiLockConfigState {
 @override final  String? selectedSsid;
 /// 是否支持 configIP（`TTLockFunction.wifiLockStaticIP`）；决定高级设置中静态 IP / DNS UI。
 @override@JsonKey() final  bool supportsStaticIp;
-/// 是否展示省电模式：`hideWifiCatOneSleepModeSetting` **未置位**时展示
-/// （与设置页 WiFi 省电开关同一能力位、同一反向语义）。
-@override@JsonKey() final  bool supportsPowerSaving;
 /// 云端记载的当前已配 SSID（`WifiLockEntity.networkName`）；空串表示从未配过。
 @override@JsonKey() final  String configuredSsid;
 /// 云端记载的 WiFi MAC（只读摘要行用）。
 @override@JsonKey() final  String configuredWifiMac;
 /// 云端记载的在线状态（只读摘要行用）。
 @override@JsonKey() final  bool configuredOnline;
-/// 云端记载的省电模式：0=未知、1=开启、2=关闭
-/// （与 `setWifiPowerSaving(on: ...)` 的写入约定一致）。
-@override@JsonKey() final  int configuredPowerSavingMode;
 /// 云端记载的静态 IP 配置（空串 = 未配置）。表单据此回显，
 /// 避免每次保存都把静态锁误写成 DHCP（`useStaticIp=false`）。
 @override@JsonKey() final  String configuredIp;
@@ -307,16 +295,16 @@ _$WifiLockConfigStateCopyWith<_WifiLockConfigState> get copyWith => __$WifiLockC
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WifiLockConfigState&&const DeepCollectionEquality().equals(other._networks, _networks)&&(identical(other.isScanning, isScanning) || other.isScanning == isScanning)&&(identical(other.submitting, submitting) || other.submitting == submitting)&&(identical(other.selectedSsid, selectedSsid) || other.selectedSsid == selectedSsid)&&(identical(other.supportsStaticIp, supportsStaticIp) || other.supportsStaticIp == supportsStaticIp)&&(identical(other.supportsPowerSaving, supportsPowerSaving) || other.supportsPowerSaving == supportsPowerSaving)&&(identical(other.configuredSsid, configuredSsid) || other.configuredSsid == configuredSsid)&&(identical(other.configuredWifiMac, configuredWifiMac) || other.configuredWifiMac == configuredWifiMac)&&(identical(other.configuredOnline, configuredOnline) || other.configuredOnline == configuredOnline)&&(identical(other.configuredPowerSavingMode, configuredPowerSavingMode) || other.configuredPowerSavingMode == configuredPowerSavingMode)&&(identical(other.configuredIp, configuredIp) || other.configuredIp == configuredIp)&&(identical(other.configuredSubnetMask, configuredSubnetMask) || other.configuredSubnetMask == configuredSubnetMask)&&(identical(other.configuredDefaultGateway, configuredDefaultGateway) || other.configuredDefaultGateway == configuredDefaultGateway)&&(identical(other.configuredPreferredDns, configuredPreferredDns) || other.configuredPreferredDns == configuredPreferredDns)&&(identical(other.configuredAlternateDns, configuredAlternateDns) || other.configuredAlternateDns == configuredAlternateDns)&&(identical(other.loadError, loadError) || other.loadError == loadError)&&(identical(other.error, error) || other.error == error));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WifiLockConfigState&&const DeepCollectionEquality().equals(other._networks, _networks)&&(identical(other.isScanning, isScanning) || other.isScanning == isScanning)&&(identical(other.submitting, submitting) || other.submitting == submitting)&&(identical(other.selectedSsid, selectedSsid) || other.selectedSsid == selectedSsid)&&(identical(other.supportsStaticIp, supportsStaticIp) || other.supportsStaticIp == supportsStaticIp)&&(identical(other.configuredSsid, configuredSsid) || other.configuredSsid == configuredSsid)&&(identical(other.configuredWifiMac, configuredWifiMac) || other.configuredWifiMac == configuredWifiMac)&&(identical(other.configuredOnline, configuredOnline) || other.configuredOnline == configuredOnline)&&(identical(other.configuredIp, configuredIp) || other.configuredIp == configuredIp)&&(identical(other.configuredSubnetMask, configuredSubnetMask) || other.configuredSubnetMask == configuredSubnetMask)&&(identical(other.configuredDefaultGateway, configuredDefaultGateway) || other.configuredDefaultGateway == configuredDefaultGateway)&&(identical(other.configuredPreferredDns, configuredPreferredDns) || other.configuredPreferredDns == configuredPreferredDns)&&(identical(other.configuredAlternateDns, configuredAlternateDns) || other.configuredAlternateDns == configuredAlternateDns)&&(identical(other.loadError, loadError) || other.loadError == loadError)&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_networks),isScanning,submitting,selectedSsid,supportsStaticIp,supportsPowerSaving,configuredSsid,configuredWifiMac,configuredOnline,configuredPowerSavingMode,configuredIp,configuredSubnetMask,configuredDefaultGateway,configuredPreferredDns,configuredAlternateDns,loadError,error);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_networks),isScanning,submitting,selectedSsid,supportsStaticIp,configuredSsid,configuredWifiMac,configuredOnline,configuredIp,configuredSubnetMask,configuredDefaultGateway,configuredPreferredDns,configuredAlternateDns,loadError,error);
 
 @override
 String toString() {
-  return 'WifiLockConfigState(networks: $networks, isScanning: $isScanning, submitting: $submitting, selectedSsid: $selectedSsid, supportsStaticIp: $supportsStaticIp, supportsPowerSaving: $supportsPowerSaving, configuredSsid: $configuredSsid, configuredWifiMac: $configuredWifiMac, configuredOnline: $configuredOnline, configuredPowerSavingMode: $configuredPowerSavingMode, configuredIp: $configuredIp, configuredSubnetMask: $configuredSubnetMask, configuredDefaultGateway: $configuredDefaultGateway, configuredPreferredDns: $configuredPreferredDns, configuredAlternateDns: $configuredAlternateDns, loadError: $loadError, error: $error)';
+  return 'WifiLockConfigState(networks: $networks, isScanning: $isScanning, submitting: $submitting, selectedSsid: $selectedSsid, supportsStaticIp: $supportsStaticIp, configuredSsid: $configuredSsid, configuredWifiMac: $configuredWifiMac, configuredOnline: $configuredOnline, configuredIp: $configuredIp, configuredSubnetMask: $configuredSubnetMask, configuredDefaultGateway: $configuredDefaultGateway, configuredPreferredDns: $configuredPreferredDns, configuredAlternateDns: $configuredAlternateDns, loadError: $loadError, error: $error)';
 }
 
 
@@ -327,7 +315,7 @@ abstract mixin class _$WifiLockConfigStateCopyWith<$Res> implements $WifiLockCon
   factory _$WifiLockConfigStateCopyWith(_WifiLockConfigState value, $Res Function(_WifiLockConfigState) _then) = __$WifiLockConfigStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<WifiNetwork> networks, bool isScanning, bool submitting, String? selectedSsid, bool supportsStaticIp, bool supportsPowerSaving, String configuredSsid, String configuredWifiMac, bool configuredOnline, int configuredPowerSavingMode, String configuredIp, String configuredSubnetMask, String configuredDefaultGateway, String configuredPreferredDns, String configuredAlternateDns, AppException? loadError, AppException? error
+ List<WifiNetwork> networks, bool isScanning, bool submitting, String? selectedSsid, bool supportsStaticIp, String configuredSsid, String configuredWifiMac, bool configuredOnline, String configuredIp, String configuredSubnetMask, String configuredDefaultGateway, String configuredPreferredDns, String configuredAlternateDns, AppException? loadError, AppException? error
 });
 
 
@@ -344,19 +332,17 @@ class __$WifiLockConfigStateCopyWithImpl<$Res>
 
 /// Create a copy of WifiLockConfigState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? networks = null,Object? isScanning = null,Object? submitting = null,Object? selectedSsid = freezed,Object? supportsStaticIp = null,Object? supportsPowerSaving = null,Object? configuredSsid = null,Object? configuredWifiMac = null,Object? configuredOnline = null,Object? configuredPowerSavingMode = null,Object? configuredIp = null,Object? configuredSubnetMask = null,Object? configuredDefaultGateway = null,Object? configuredPreferredDns = null,Object? configuredAlternateDns = null,Object? loadError = freezed,Object? error = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? networks = null,Object? isScanning = null,Object? submitting = null,Object? selectedSsid = freezed,Object? supportsStaticIp = null,Object? configuredSsid = null,Object? configuredWifiMac = null,Object? configuredOnline = null,Object? configuredIp = null,Object? configuredSubnetMask = null,Object? configuredDefaultGateway = null,Object? configuredPreferredDns = null,Object? configuredAlternateDns = null,Object? loadError = freezed,Object? error = freezed,}) {
   return _then(_WifiLockConfigState(
 networks: null == networks ? _self._networks : networks // ignore: cast_nullable_to_non_nullable
 as List<WifiNetwork>,isScanning: null == isScanning ? _self.isScanning : isScanning // ignore: cast_nullable_to_non_nullable
 as bool,submitting: null == submitting ? _self.submitting : submitting // ignore: cast_nullable_to_non_nullable
 as bool,selectedSsid: freezed == selectedSsid ? _self.selectedSsid : selectedSsid // ignore: cast_nullable_to_non_nullable
 as String?,supportsStaticIp: null == supportsStaticIp ? _self.supportsStaticIp : supportsStaticIp // ignore: cast_nullable_to_non_nullable
-as bool,supportsPowerSaving: null == supportsPowerSaving ? _self.supportsPowerSaving : supportsPowerSaving // ignore: cast_nullable_to_non_nullable
 as bool,configuredSsid: null == configuredSsid ? _self.configuredSsid : configuredSsid // ignore: cast_nullable_to_non_nullable
 as String,configuredWifiMac: null == configuredWifiMac ? _self.configuredWifiMac : configuredWifiMac // ignore: cast_nullable_to_non_nullable
 as String,configuredOnline: null == configuredOnline ? _self.configuredOnline : configuredOnline // ignore: cast_nullable_to_non_nullable
-as bool,configuredPowerSavingMode: null == configuredPowerSavingMode ? _self.configuredPowerSavingMode : configuredPowerSavingMode // ignore: cast_nullable_to_non_nullable
-as int,configuredIp: null == configuredIp ? _self.configuredIp : configuredIp // ignore: cast_nullable_to_non_nullable
+as bool,configuredIp: null == configuredIp ? _self.configuredIp : configuredIp // ignore: cast_nullable_to_non_nullable
 as String,configuredSubnetMask: null == configuredSubnetMask ? _self.configuredSubnetMask : configuredSubnetMask // ignore: cast_nullable_to_non_nullable
 as String,configuredDefaultGateway: null == configuredDefaultGateway ? _self.configuredDefaultGateway : configuredDefaultGateway // ignore: cast_nullable_to_non_nullable
 as String,configuredPreferredDns: null == configuredPreferredDns ? _self.configuredPreferredDns : configuredPreferredDns // ignore: cast_nullable_to_non_nullable

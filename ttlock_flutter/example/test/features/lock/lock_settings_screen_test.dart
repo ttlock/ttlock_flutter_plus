@@ -51,7 +51,8 @@ class _FakeLockDomain extends LockDomain {
   TaskEither<AppException, Unit> setWifiPowerSaving(
     LockEntity lock, {
     required bool on,
-  }) => _mock.setWifiPowerSaving(lock, on: on);
+    List<WorkingModeCyclicConfigEntity>? slots,
+  }) => _mock.setWifiPowerSaving(lock, on: on, slots: slots);
   @override
   TaskEither<AppException, Unit> syncSettingsFromLock(LockEntity lock) =>
       _mock.syncSettingsFromLock(lock);
@@ -286,18 +287,21 @@ void main() {
     final ttlock = MockTTLockApi();
     stubTtlock(ttlock);
     // hideWifiCatOneSleepModeSetting 置位 = 隐藏省电；测「可展示」时关掉该位。
+    // wifiPowerSavingTime=false → 简单开关（非时段页入口）。
     when(
       () =>
           ttlock.supportFunction(any(), any(), timeout: any(named: 'timeout')),
     ).thenAnswer((inv) async {
       final fn = inv.positionalArguments[0] as TTLockFunction;
-      return fn != TTLockFunction.hideWifiCatOneSleepModeSetting;
+      return fn != TTLockFunction.hideWifiCatOneSleepModeSetting &&
+          fn != TTLockFunction.wifiPowerSavingTime;
     });
     await pumpSettings(tester, domain: domain, ttlock: ttlock);
     for (final (_, key) in phase1CapabilityKeys) {
       expect(find.byKey(Key(key)), findsOneWidget, reason: key);
     }
     expect(find.byKey(wifiPowerSavingKey), findsOneWidget);
+    expect(find.byType(SwitchListTile), findsWidgets);
     expect(find.byKey(workingModeKey), findsOneWidget);
     expect(find.byKey(unauthorizedAttemptKey), findsOneWidget);
   });
@@ -318,6 +322,41 @@ void main() {
       await pumpSettings(tester, domain: domain, ttlock: ttlock);
       expect(find.byKey(wifiPowerSavingKey), findsNothing);
       expect(find.byKey(const Key('settings_auto_lock')), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'wifiPowerSavingTime=true → settings_wifi_power_saving 为入口 ListTile',
+    (tester) async {
+      final domain = _MockLockDomain();
+      final ttlock = MockTTLockApi();
+      stubTtlock(ttlock);
+      when(
+        () => ttlock.supportFunction(
+          any(),
+          any(),
+          timeout: any(named: 'timeout'),
+        ),
+      ).thenAnswer((inv) async {
+        final fn = inv.positionalArguments[0] as TTLockFunction;
+        return fn != TTLockFunction.hideWifiCatOneSleepModeSetting;
+      });
+      await pumpSettings(tester, domain: domain, ttlock: ttlock);
+      expect(find.byKey(wifiPowerSavingKey), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(wifiPowerSavingKey),
+          matching: find.byIcon(Icons.chevron_right),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: find.byKey(wifiPowerSavingKey),
+          matching: find.byType(Switch),
+        ),
+        findsNothing,
+      );
     },
   );
 

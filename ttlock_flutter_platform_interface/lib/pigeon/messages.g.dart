@@ -396,13 +396,13 @@ enum TTLiftWorkActivateType {
   specificFloors,
 }
 
-/// 省电模式工作类型。
+/// 取电开关工作类型。
 enum TTPowerSaverWorkType {
-  /// 全部卡。
+  /// 任意卡取电。
   allCards,
-  /// 酒店卡。
+  /// 本酒店卡取电。
   hotelCard,
-  /// 房卡。
+  /// 房卡取电。
   roomCard,
 }
 
@@ -754,7 +754,7 @@ enum TTLockFunction {
   linkLock,
   /// id: 95 — 清空密码与动态密码设置。
   clearPasscodeAndDynamicPasscodeSetting,
-  /// id: 96 — 省电模式支持 WiFi。
+  /// id: 96 — 取电开关支持 WiFi。
   powerSaverSupportWifi,
   /// id: 97 — 蓝牙广播设置。
   bluetoothAdvertisingSetting,
@@ -952,7 +952,7 @@ enum TTPalmVeinErrorCode {
   palmBack,
 }
 
-/// 升级进度状态。按名称映射，禁止用 iOS `UpgradeOpration` raw 值当下标。
+/// 升级进度状态。
 enum TTUpgradeStatus {
   /// 准备中。
   preparing,
@@ -962,7 +962,7 @@ enum TTUpgradeStatus {
   recovering,
 }
 
-/// 升级流阶段。`success` 对应完成，不是 [TTUpgradeStatus]。
+/// 升级流阶段。
 enum TTUpgradePhase {
   /// 进度更新，见 [TTUpgradeEvent.status] / [TTUpgradeEvent.progress]。
   progress,
@@ -978,9 +978,9 @@ enum TTDfuType {
   bluetooth,
 }
 
-/// 升级错误码。`success` 仅为占位，对齐旧 ordinal，业务失败不用。
+/// 升级错误码。
 enum TTLockUpgradeError {
-  /// 占位成功，业务失败不用。
+  /// 成功，仅用于占位。
   success,
   /// 外设蓝牙关闭。
   peripheralPoweredOff,
@@ -1699,6 +1699,60 @@ class TTWifiInfoModel {
       return true;
     }
     return _deepEquals(wifiMac, other.wifiMac) && _deepEquals(wifiRssi, other.wifiRssi);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+}
+
+/// WiFi 省电时间段。
+///
+/// [weekDay] 1=周一 … 7=周日。
+/// [startTime]、[endTime] 自 0 点起的分钟数；全天用 0,0。
+class TTWifiPowerSavingTimeModel {
+  TTWifiPowerSavingTimeModel({
+    required this.weekDay,
+    required this.startTime,
+    required this.endTime,
+  });
+
+  int weekDay;
+
+  int startTime;
+
+  int endTime;
+
+  List<Object?> _toList() {
+    return <Object?>[
+      weekDay,
+      startTime,
+      endTime,
+    ];
+  }
+
+  Object encode() {
+    return _toList();  }
+
+  static TTWifiPowerSavingTimeModel decode(Object result) {
+    result as List<Object?>;
+    return TTWifiPowerSavingTimeModel(
+      weekDay: result[0]! as int,
+      startTime: result[1]! as int,
+      endTime: result[2]! as int,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! TTWifiPowerSavingTimeModel || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(weekDay, other.weekDay) && _deepEquals(startTime, other.startTime) && _deepEquals(endTime, other.endTime);
   }
 
   @override
@@ -3722,7 +3776,7 @@ class TTUpgradeLockParam {
 
   /// 锁蓝牙 MAC 地址。
   ///
-  /// Android 网络 DFU 与成功后刷新 `lockData` 需要；iOS / OHOS 原生网络 DFU 不使用。
+  /// Android 网络 DFU 与成功后刷新 `lockData` 需要。
   String lockMac;
 
   List<Object?> _toList() {
@@ -3776,7 +3830,7 @@ class TTUpgradeLockByPackageParam {
 
   /// 锁蓝牙 MAC 地址。
   ///
-  /// Android 成功后刷新 `lockData` 需要；iOS / OHOS 包升级入口不使用。
+  /// Android 成功后刷新 `lockData` 需要。
   String lockMac;
 
   /// 锁凭证。
@@ -4486,131 +4540,134 @@ class _PigeonCodec extends StandardMessageCodec {
     }    else if (value is TTWifiInfoModel) {
       buffer.putUint8(180);
       writeValue(buffer, value.encode());
-    }    else if (value is CameraLockWifiResult) {
+    }    else if (value is TTWifiPowerSavingTimeModel) {
       buffer.putUint8(181);
       writeValue(buffer, value.encode());
-    }    else if (value is TTLockSystemModel) {
+    }    else if (value is CameraLockWifiResult) {
       buffer.putUint8(182);
       writeValue(buffer, value.encode());
-    }    else if (value is AccessoryElectricQuantityResult) {
+    }    else if (value is TTLockSystemModel) {
       buffer.putUint8(183);
       writeValue(buffer, value.encode());
-    }    else if (value is TTPassageModeModel) {
+    }    else if (value is AccessoryElectricQuantityResult) {
       buffer.putUint8(184);
       writeValue(buffer, value.encode());
-    }    else if (value is TTLockScanModel) {
+    }    else if (value is TTPassageModeModel) {
       buffer.putUint8(185);
       writeValue(buffer, value.encode());
-    }    else if (value is TTPasscodeModel) {
+    }    else if (value is TTLockScanModel) {
       buffer.putUint8(186);
       writeValue(buffer, value.encode());
-    }    else if (value is TTICCardModel) {
+    }    else if (value is TTPasscodeModel) {
       buffer.putUint8(187);
       writeValue(buffer, value.encode());
-    }    else if (value is TTFingerprintModel) {
+    }    else if (value is TTICCardModel) {
       buffer.putUint8(188);
       writeValue(buffer, value.encode());
-    }    else if (value is TTPalmVeinModel) {
+    }    else if (value is TTFingerprintModel) {
       buffer.putUint8(189);
       writeValue(buffer, value.encode());
-    }    else if (value is TTQrCodeModel) {
+    }    else if (value is TTPalmVeinModel) {
       buffer.putUint8(190);
       writeValue(buffer, value.encode());
-    }    else if (value is TTGatewayScanModel) {
+    }    else if (value is TTQrCodeModel) {
       buffer.putUint8(191);
       writeValue(buffer, value.encode());
-    }    else if (value is GatewayDeviceInfo) {
+    }    else if (value is TTGatewayScanModel) {
       buffer.putUint8(192);
       writeValue(buffer, value.encode());
-    }    else if (value is TTRemoteAccessoryScanModel) {
+    }    else if (value is GatewayDeviceInfo) {
       buffer.putUint8(193);
       writeValue(buffer, value.encode());
-    }    else if (value is TTStandaloneDoorSensorInitParams) {
+    }    else if (value is TTRemoteAccessoryScanModel) {
       buffer.putUint8(194);
       writeValue(buffer, value.encode());
-    }    else if (value is TTStandaloneDoorSensorScanModel) {
+    }    else if (value is TTStandaloneDoorSensorInitParams) {
       buffer.putUint8(195);
       writeValue(buffer, value.encode());
-    }    else if (value is TTStandaloneDoorSensorInfo) {
+    }    else if (value is TTStandaloneDoorSensorScanModel) {
       buffer.putUint8(196);
       writeValue(buffer, value.encode());
-    }    else if (value is TTMeterScanModel) {
+    }    else if (value is TTStandaloneDoorSensorInfo) {
       buffer.putUint8(197);
       writeValue(buffer, value.encode());
-    }    else if (value is TTWaterMeterInitResult) {
+    }    else if (value is TTMeterScanModel) {
       buffer.putUint8(198);
       writeValue(buffer, value.encode());
-    }    else if (value is TTElectricMeterInitResult) {
+    }    else if (value is TTWaterMeterInitResult) {
       buffer.putUint8(199);
       writeValue(buffer, value.encode());
-    }    else if (value is TTWifiScanResult) {
+    }    else if (value is TTElectricMeterInitResult) {
       buffer.putUint8(200);
       writeValue(buffer, value.encode());
-    }    else if (value is TTWifiScanEntry) {
+    }    else if (value is TTWifiScanResult) {
       buffer.putUint8(201);
       writeValue(buffer, value.encode());
-    }    else if (value is RemoteKeypadInitResult) {
+    }    else if (value is TTWifiScanEntry) {
       buffer.putUint8(202);
       writeValue(buffer, value.encode());
-    }    else if (value is MultifunctionalKeypadInitResult) {
+    }    else if (value is RemoteKeypadInitResult) {
       buffer.putUint8(203);
       writeValue(buffer, value.encode());
-    }    else if (value is WaterMeterDeviceInfo) {
+    }    else if (value is MultifunctionalKeypadInitResult) {
       buffer.putUint8(204);
       writeValue(buffer, value.encode());
-    }    else if (value is ElectricMeterDeviceInfo) {
+    }    else if (value is WaterMeterDeviceInfo) {
       buffer.putUint8(205);
       writeValue(buffer, value.encode());
-    }    else if (value is TTWaterMeterInitParam) {
+    }    else if (value is ElectricMeterDeviceInfo) {
       buffer.putUint8(206);
       writeValue(buffer, value.encode());
-    }    else if (value is TTElectricMeterInitParam) {
+    }    else if (value is TTWaterMeterInitParam) {
       buffer.putUint8(207);
       writeValue(buffer, value.encode());
-    }    else if (value is AddCardEvent) {
+    }    else if (value is TTElectricMeterInitParam) {
       buffer.putUint8(208);
       writeValue(buffer, value.encode());
-    }    else if (value is AddFingerprintEvent) {
+    }    else if (value is AddCardEvent) {
       buffer.putUint8(209);
       writeValue(buffer, value.encode());
-    }    else if (value is AddFaceEvent) {
+    }    else if (value is AddFingerprintEvent) {
       buffer.putUint8(210);
       writeValue(buffer, value.encode());
-    }    else if (value is AddPalmVeinEvent) {
+    }    else if (value is AddFaceEvent) {
       buffer.putUint8(211);
       writeValue(buffer, value.encode());
-    }    else if (value is TTUpgradeEvent) {
+    }    else if (value is AddPalmVeinEvent) {
       buffer.putUint8(212);
       writeValue(buffer, value.encode());
-    }    else if (value is TTUpgradeLockParam) {
+    }    else if (value is TTUpgradeEvent) {
       buffer.putUint8(213);
       writeValue(buffer, value.encode());
-    }    else if (value is TTUpgradeLockByPackageParam) {
+    }    else if (value is TTUpgradeLockParam) {
       buffer.putUint8(214);
       writeValue(buffer, value.encode());
-    }    else if (value is TTUpgradeGatewayParam) {
+    }    else if (value is TTUpgradeLockByPackageParam) {
       buffer.putUint8(215);
       writeValue(buffer, value.encode());
-    }    else if (value is TTUpgradeGatewayByPackageParam) {
+    }    else if (value is TTUpgradeGatewayParam) {
       buffer.putUint8(216);
       writeValue(buffer, value.encode());
-    }    else if (value is TTUpgradeWaterMeterParam) {
+    }    else if (value is TTUpgradeGatewayByPackageParam) {
       buffer.putUint8(217);
       writeValue(buffer, value.encode());
-    }    else if (value is TTUpgradeWaterMeterByPackageParam) {
+    }    else if (value is TTUpgradeWaterMeterParam) {
       buffer.putUint8(218);
       writeValue(buffer, value.encode());
-    }    else if (value is TTUpgradeElectricMeterParam) {
+    }    else if (value is TTUpgradeWaterMeterByPackageParam) {
       buffer.putUint8(219);
       writeValue(buffer, value.encode());
-    }    else if (value is TTUpgradeElectricMeterByPackageParam) {
+    }    else if (value is TTUpgradeElectricMeterParam) {
       buffer.putUint8(220);
       writeValue(buffer, value.encode());
-    }    else if (value is TTUpgradeKeypadParam) {
+    }    else if (value is TTUpgradeElectricMeterByPackageParam) {
       buffer.putUint8(221);
       writeValue(buffer, value.encode());
-    }    else if (value is TTUpgradeKeypadByPackageParam) {
+    }    else if (value is TTUpgradeKeypadParam) {
       buffer.putUint8(222);
+      writeValue(buffer, value.encode());
+    }    else if (value is TTUpgradeKeypadByPackageParam) {
+      buffer.putUint8(223);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -4766,88 +4823,90 @@ class _PigeonCodec extends StandardMessageCodec {
       case 180:
         return TTWifiInfoModel.decode(readValue(buffer)!);
       case 181:
-        return CameraLockWifiResult.decode(readValue(buffer)!);
+        return TTWifiPowerSavingTimeModel.decode(readValue(buffer)!);
       case 182:
-        return TTLockSystemModel.decode(readValue(buffer)!);
+        return CameraLockWifiResult.decode(readValue(buffer)!);
       case 183:
-        return AccessoryElectricQuantityResult.decode(readValue(buffer)!);
+        return TTLockSystemModel.decode(readValue(buffer)!);
       case 184:
-        return TTPassageModeModel.decode(readValue(buffer)!);
+        return AccessoryElectricQuantityResult.decode(readValue(buffer)!);
       case 185:
-        return TTLockScanModel.decode(readValue(buffer)!);
+        return TTPassageModeModel.decode(readValue(buffer)!);
       case 186:
-        return TTPasscodeModel.decode(readValue(buffer)!);
+        return TTLockScanModel.decode(readValue(buffer)!);
       case 187:
-        return TTICCardModel.decode(readValue(buffer)!);
+        return TTPasscodeModel.decode(readValue(buffer)!);
       case 188:
-        return TTFingerprintModel.decode(readValue(buffer)!);
+        return TTICCardModel.decode(readValue(buffer)!);
       case 189:
-        return TTPalmVeinModel.decode(readValue(buffer)!);
+        return TTFingerprintModel.decode(readValue(buffer)!);
       case 190:
-        return TTQrCodeModel.decode(readValue(buffer)!);
+        return TTPalmVeinModel.decode(readValue(buffer)!);
       case 191:
-        return TTGatewayScanModel.decode(readValue(buffer)!);
+        return TTQrCodeModel.decode(readValue(buffer)!);
       case 192:
-        return GatewayDeviceInfo.decode(readValue(buffer)!);
+        return TTGatewayScanModel.decode(readValue(buffer)!);
       case 193:
-        return TTRemoteAccessoryScanModel.decode(readValue(buffer)!);
+        return GatewayDeviceInfo.decode(readValue(buffer)!);
       case 194:
-        return TTStandaloneDoorSensorInitParams.decode(readValue(buffer)!);
+        return TTRemoteAccessoryScanModel.decode(readValue(buffer)!);
       case 195:
-        return TTStandaloneDoorSensorScanModel.decode(readValue(buffer)!);
+        return TTStandaloneDoorSensorInitParams.decode(readValue(buffer)!);
       case 196:
-        return TTStandaloneDoorSensorInfo.decode(readValue(buffer)!);
+        return TTStandaloneDoorSensorScanModel.decode(readValue(buffer)!);
       case 197:
-        return TTMeterScanModel.decode(readValue(buffer)!);
+        return TTStandaloneDoorSensorInfo.decode(readValue(buffer)!);
       case 198:
-        return TTWaterMeterInitResult.decode(readValue(buffer)!);
+        return TTMeterScanModel.decode(readValue(buffer)!);
       case 199:
-        return TTElectricMeterInitResult.decode(readValue(buffer)!);
+        return TTWaterMeterInitResult.decode(readValue(buffer)!);
       case 200:
-        return TTWifiScanResult.decode(readValue(buffer)!);
+        return TTElectricMeterInitResult.decode(readValue(buffer)!);
       case 201:
-        return TTWifiScanEntry.decode(readValue(buffer)!);
+        return TTWifiScanResult.decode(readValue(buffer)!);
       case 202:
-        return RemoteKeypadInitResult.decode(readValue(buffer)!);
+        return TTWifiScanEntry.decode(readValue(buffer)!);
       case 203:
-        return MultifunctionalKeypadInitResult.decode(readValue(buffer)!);
+        return RemoteKeypadInitResult.decode(readValue(buffer)!);
       case 204:
-        return WaterMeterDeviceInfo.decode(readValue(buffer)!);
+        return MultifunctionalKeypadInitResult.decode(readValue(buffer)!);
       case 205:
-        return ElectricMeterDeviceInfo.decode(readValue(buffer)!);
+        return WaterMeterDeviceInfo.decode(readValue(buffer)!);
       case 206:
-        return TTWaterMeterInitParam.decode(readValue(buffer)!);
+        return ElectricMeterDeviceInfo.decode(readValue(buffer)!);
       case 207:
-        return TTElectricMeterInitParam.decode(readValue(buffer)!);
+        return TTWaterMeterInitParam.decode(readValue(buffer)!);
       case 208:
-        return AddCardEvent.decode(readValue(buffer)!);
+        return TTElectricMeterInitParam.decode(readValue(buffer)!);
       case 209:
-        return AddFingerprintEvent.decode(readValue(buffer)!);
+        return AddCardEvent.decode(readValue(buffer)!);
       case 210:
-        return AddFaceEvent.decode(readValue(buffer)!);
+        return AddFingerprintEvent.decode(readValue(buffer)!);
       case 211:
-        return AddPalmVeinEvent.decode(readValue(buffer)!);
+        return AddFaceEvent.decode(readValue(buffer)!);
       case 212:
-        return TTUpgradeEvent.decode(readValue(buffer)!);
+        return AddPalmVeinEvent.decode(readValue(buffer)!);
       case 213:
-        return TTUpgradeLockParam.decode(readValue(buffer)!);
+        return TTUpgradeEvent.decode(readValue(buffer)!);
       case 214:
-        return TTUpgradeLockByPackageParam.decode(readValue(buffer)!);
+        return TTUpgradeLockParam.decode(readValue(buffer)!);
       case 215:
-        return TTUpgradeGatewayParam.decode(readValue(buffer)!);
+        return TTUpgradeLockByPackageParam.decode(readValue(buffer)!);
       case 216:
-        return TTUpgradeGatewayByPackageParam.decode(readValue(buffer)!);
+        return TTUpgradeGatewayParam.decode(readValue(buffer)!);
       case 217:
-        return TTUpgradeWaterMeterParam.decode(readValue(buffer)!);
+        return TTUpgradeGatewayByPackageParam.decode(readValue(buffer)!);
       case 218:
-        return TTUpgradeWaterMeterByPackageParam.decode(readValue(buffer)!);
+        return TTUpgradeWaterMeterParam.decode(readValue(buffer)!);
       case 219:
-        return TTUpgradeElectricMeterParam.decode(readValue(buffer)!);
+        return TTUpgradeWaterMeterByPackageParam.decode(readValue(buffer)!);
       case 220:
-        return TTUpgradeElectricMeterByPackageParam.decode(readValue(buffer)!);
+        return TTUpgradeElectricMeterParam.decode(readValue(buffer)!);
       case 221:
-        return TTUpgradeKeypadParam.decode(readValue(buffer)!);
+        return TTUpgradeElectricMeterByPackageParam.decode(readValue(buffer)!);
       case 222:
+        return TTUpgradeKeypadParam.decode(readValue(buffer)!);
+      case 223:
         return TTUpgradeKeypadByPackageParam.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
@@ -6601,9 +6660,9 @@ class TTLockHostApi {
     ;
   }
 
-  /// 设置省电工作模式。
+  /// 设置取电开关工作模式。
   ///
-  /// [type] 省电工作模式类型。
+  /// [type] 取电开关工作模式类型。
   /// [lockData] 锁凭证。
   Future<void> setPowerSaverWorkMode(TTPowerSaverWorkType type, String lockData) async {
     final pigeonVar_channelName = 'dev.flutter.pigeon.ttlock_flutter.TTLockHostApi.setPowerSaverWorkMode$pigeonVar_messageChannelSuffix';
@@ -6623,7 +6682,7 @@ class TTLockHostApi {
     ;
   }
 
-  /// 设置省电可控锁。
+  /// 设置取电开关可控锁。
   ///
   /// [lockMac] 可控锁 MAC 地址。
   /// [lockData] 锁凭证。
@@ -6850,6 +6909,80 @@ class TTLockHostApi {
     )
     ;
     return pigeonVar_replyValue! as CameraLockWifiResult;
+  }
+
+  /// 配置 WiFi 省电时间段。
+  ///
+  /// 需要能力位 [TTLockFunction.wifiPowerSavingTime]（特征值 83）。
+  /// 设置成功后业务侧视为省电开启；关闭仍用 [setLockConfig] + [TTLockConfig.wifiLockPowerSavingMode]。
+  ///
+  /// [weekDays] 星期列表，1=周一 … 7=周日。
+  /// [startTime]、[endTime] 自 0 点起的分钟数；全天用 0,0。
+  /// [lockData] 锁凭证。
+  Future<void> configWifiPowerSavingTimes(List<int> weekDays, int startTime, int endTime, String lockData) async {
+    final pigeonVar_channelName = 'dev.flutter.pigeon.ttlock_flutter.TTLockHostApi.configWifiPowerSavingTimes$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[weekDays, startTime, endTime, lockData]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
+
+  /// 获取 WiFi 省电时间段列表。
+  ///
+  /// 需要能力位 [TTLockFunction.wifiPowerSavingTime]（特征值 83）。
+  ///
+  /// [lockData] 锁凭证。
+  Future<List<TTWifiPowerSavingTimeModel>> getWifiPowerSavingTimes(String lockData) async {
+    final pigeonVar_channelName = 'dev.flutter.pigeon.ttlock_flutter.TTLockHostApi.getWifiPowerSavingTimes$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[lockData]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return (pigeonVar_replyValue! as List<Object?>).cast<TTWifiPowerSavingTimeModel>();
+  }
+
+  /// 清除全部 WiFi 省电时间段。
+  ///
+  /// 需要能力位 [TTLockFunction.wifiPowerSavingTime]（特征值 83）。
+  /// 不会自动关闭省电开关；关闭仍用 [setLockConfig] + [TTLockConfig.wifiLockPowerSavingMode]。
+  ///
+  /// [lockData] 锁凭证。
+  Future<void> clearWifiPowerSavingTimes(String lockData) async {
+    final pigeonVar_channelName = 'dev.flutter.pigeon.ttlock_flutter.TTLockHostApi.clearWifiPowerSavingTimes$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[lockData]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
   }
 
   /// 设置音量。

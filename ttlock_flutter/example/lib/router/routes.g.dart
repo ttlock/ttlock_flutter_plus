@@ -30,6 +30,7 @@ List<RouteBase> get $appRoutes => [
   $lockAdminPasscodeRoute,
   $lockOpenDirectionSheetRoute,
   $lockPassageModeSheetRoute,
+  $lockWifiPowerSavingRoute,
   $lockWorkingModeSheetRoute,
   $lockUnauthorizedAttemptSheetRoute,
   $lockNbRegisterSheetRoute,
@@ -906,6 +907,36 @@ mixin $LockPassageModeSheetRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/lock/passage-mode');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
+}
+
+RouteBase get $lockWifiPowerSavingRoute => GoRouteData.$route(
+  path: '/lock/wifi-power-saving',
+  factory: $LockWifiPowerSavingRoute._fromState,
+);
+
+mixin $LockWifiPowerSavingRoute on GoRouteData {
+  static LockWifiPowerSavingRoute _fromState(GoRouterState state) =>
+      LockWifiPowerSavingRoute($extra: state.extra as LockEntity);
+
+  LockWifiPowerSavingRoute get _self => this as LockWifiPowerSavingRoute;
+
+  @override
+  String get location => GoRouteData.$location('/lock/wifi-power-saving');
 
   @override
   void go(BuildContext context) => context.go(location, extra: _self.$extra);

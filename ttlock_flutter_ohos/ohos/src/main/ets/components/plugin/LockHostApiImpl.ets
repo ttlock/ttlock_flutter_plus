@@ -33,6 +33,7 @@ import {
   TTSensitivityValue,
   TTSoundVolumeType,
   TTWifiInfoModel,
+  TTWifiPowerSavingTimeModel,
   TTCycleModel,
   TTAliasType,
 } from './Messages';
@@ -1269,6 +1270,59 @@ export class LockHostApiImpl extends TTLockHostApi {
       },
       failure: (err: SNError): void => {
         result.error(makeLockApiError('configCameraLockWifi', err));
+      },
+    });
+  }
+
+  configWifiPowerSavingTimes(weekDays: Array<number>, startTime: number, endTime: number,
+    lockData: string, result: Result<void>): void {
+    if (weekDays.length === 0) {
+      result.error(makeLockApiError('configWifiPowerSavingTimes', SNError.invalidParam(),
+        'weekDays is empty'));
+      return;
+    }
+    TTLock.configWifiPowerSaving(lockData, weekDays, startTime, endTime, {
+      success: (_: void): void => {
+        result.success(undefined);
+      },
+      failure: (err: SNError): void => {
+        result.error(makeLockApiError('configWifiPowerSavingTimes', err));
+      },
+    });
+  }
+
+  getWifiPowerSavingTimes(lockData: string,
+    result: Result<Array<TTWifiPowerSavingTimeModel>>): void {
+    TTLock.getWifiPowerSavingTime(lockData, {
+      success: (json: string): void => {
+        try {
+          const arr = parseJsonArrayString(json);
+          const out: Array<TTWifiPowerSavingTimeModel> = [];
+          for (const item of arr) {
+            out.push(new TTWifiPowerSavingTimeModel(
+              mapNumberValue(item, 'weekOrDay'),
+              mapNumberValue(item, 'startDate'),
+              mapNumberValue(item, 'endDate'),
+            ));
+          }
+          result.success(out);
+        } catch (e) {
+          result.error(e as Error);
+        }
+      },
+      failure: (err: SNError): void => {
+        result.error(makeLockApiError('getWifiPowerSavingTimes', err));
+      },
+    });
+  }
+
+  clearWifiPowerSavingTimes(lockData: string, result: Result<void>): void {
+    TTLock.clearWifiPowerSavingTime(lockData, {
+      success: (_: void): void => {
+        result.success(undefined);
+      },
+      failure: (err: SNError): void => {
+        result.error(makeLockApiError('clearWifiPowerSavingTimes', err));
       },
     });
   }

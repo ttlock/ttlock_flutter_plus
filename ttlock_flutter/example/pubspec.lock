@@ -1204,35 +1204,35 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "0.0.3"
+    version: "1.0.0"
   ttlock_flutter_android:
     dependency: "direct overridden"
     description:
       path: "../../ttlock_flutter_android"
       relative: true
     source: path
-    version: "0.0.3"
+    version: "1.0.0"
   ttlock_flutter_ios:
     dependency: "direct overridden"
     description:
       path: "../../ttlock_flutter_ios"
       relative: true
     source: path
-    version: "0.0.3"
+    version: "1.0.0"
   ttlock_flutter_ohos:
     dependency: "direct overridden"
     description:
       path: "../../ttlock_flutter_ohos"
       relative: true
     source: path
-    version: "0.0.1"
+    version: "1.0.0"
   ttlock_flutter_platform_interface:
     dependency: "direct overridden"
     description:
       path: "../../ttlock_flutter_platform_interface"
       relative: true
     source: path
-    version: "0.0.3"
+    version: "1.0.0"
   typed_data:
     dependency: transitive
     description:

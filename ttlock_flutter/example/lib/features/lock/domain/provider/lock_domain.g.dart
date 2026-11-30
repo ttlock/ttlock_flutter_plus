@@ -43,7 +43,7 @@ final class LockDomainProvider extends $NotifierProvider<LockDomain, void> {
   }
 }
 
-String _$lockDomainHash() => r'3b4f2073cb0ff6819d157427e1124ecabb3394d0';
+String _$lockDomainHash() => r'108b842d7e478bb5b53390a7f0dae6c09d6d23e4';
 
 /// 锁域编排：BLE 与 Cloud 双轨（spec §3.1/§3.2）。
 

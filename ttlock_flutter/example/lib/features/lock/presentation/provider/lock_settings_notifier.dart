@@ -42,7 +42,8 @@ const List<TTLockFunction> kSettingsLockFunctions = [
   TTLockFunction.controlLatchBolt,
   TTLockFunction.getAdminPasscode,
   TTLockFunction.bluetoothAdvertisingSetting,
-  TTLockFunction.hideWifiCatOneSleepModeSetting
+  TTLockFunction.hideWifiCatOneSleepModeSetting,
+  TTLockFunction.wifiPowerSavingTime,
 ];
 
 /// 设置页能力探测 + 全部 domain 写操作。
@@ -403,9 +404,12 @@ class LockSettingsNotifier extends _$LockSettingsNotifier {
     PassageModeConfigEntity config,
   ) => _run((lock) => _domain.setPassageMode(lock, config));
 
-  Future<Either<AppException, Unit>> setWifiPowerSaving({required bool on}) =>
+  Future<Either<AppException, Unit>> setWifiPowerSaving({
+    required bool on,
+    List<WorkingModeCyclicConfigEntity>? slots,
+  }) =>
       _run(
-        (lock) => _domain.setWifiPowerSaving(lock, on: on),
+        (lock) => _domain.setWifiPowerSaving(lock, on: on, slots: slots),
         patch: (s) => s.copyWith(wifiPowerSavingOn: on),
       );
 

@@ -416,14 +416,39 @@ class LockSettingsScreen extends HookConsumerWidget {
                 maybeCapability(
                   function: TTLockFunction.hideWifiCatOneSleepModeSetting,
                   showWhenSupport: false,
-                  child: () => _BoolSettingTile(
-                    key: ValueKey('wifi_ps_${lock.lockData}'),
-                    tileKey: const Key('settings_wifi_power_saving'),
-                    title: l10n.wifiPowerSaving,
-                    icon: Icons.battery_saver_outlined,
-                    value: data.wifiPowerSavingOn,
-                    commit: (on) => settingsNotifier.setWifiPowerSaving(on: on),
-                  ),
+                  child: () {
+                    // 特征值 83：进时间段页；否则保留简单开关。
+                    if (supported.contains(TTLockFunction.wifiPowerSavingTime)) {
+                      return ListTile(
+                        key: const Key('settings_wifi_power_saving'),
+                        leading: const Icon(Icons.battery_saver_outlined),
+                        title: Text(l10n.wifiPowerSaving),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () async {
+                          final cfg = await LockWifiPowerSavingRoute(
+                            $extra: lock,
+                          ).push<WifiPowerSavingConfigEntity>(context);
+                          if (cfg != null && context.mounted) {
+                            await run(
+                              () => settingsNotifier.setWifiPowerSaving(
+                                on: cfg.on,
+                                slots: cfg.on ? cfg.slots : null,
+                              ),
+                            );
+                          }
+                        },
+                      );
+                    }
+                    return _BoolSettingTile(
+                      key: ValueKey('wifi_ps_${lock.lockData}'),
+                      tileKey: const Key('settings_wifi_power_saving'),
+                      title: l10n.wifiPowerSaving,
+                      icon: Icons.battery_saver_outlined,
+                      value: data.wifiPowerSavingOn,
+                      commit: (on) =>
+                          settingsNotifier.setWifiPowerSaving(on: on),
+                    );
+                  },
                 ),
                 maybeCapability(
                   function: TTLockFunction.workingMode,
